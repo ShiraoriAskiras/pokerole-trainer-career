@@ -1,0 +1,37 @@
+<div class="wallet-content">
+  <ul class="balances">
+    {{#each balances}}
+    <li class="balance-row">
+      <img src="{{icon}}" alt="">
+      <span class="name">{{name}}</span>
+      {{#if @root.editable}}
+      <input class="balance" type="number" min="0" step="1" value="{{value}}" data-currency="{{id}}">
+      {{else}}
+      <strong>{{value}}</strong>
+      {{/if}}
+    </li>
+    {{/each}}
+  </ul>
+
+  {{#if debts.length}}
+  <h4><i class="fas fa-file-invoice-dollar"></i> {{localize "POKEROLE_MARKET.Wallet.Debts"}}</h4>
+  <ul class="wallet-list">
+    {{#each debts}}
+    <li><span class="name">{{merchant}}</span> <strong class="minus">{{amount}}</strong>{{#if due}} <span class="muted">· {{localize "POKEROLE_MARKET.Credit.DueAt" at=due}}</span>{{/if}}</li>
+    {{/each}}
+  </ul>
+  {{/if}}
+
+  {{#if orders.length}}
+  <h4><i class="fas fa-truck"></i> {{localize "POKEROLE_MARKET.Wallet.Orders"}}</h4>
+  <ul class="wallet-list">
+    {{#each orders}}
+    <li>
+      <img src="{{img}}" alt=""> {{qty}}× {{name}} <span class="muted">· {{merchant}}</span>
+      {{#if ready}}<span class="badge ready">{{localize "POKEROLE_MARKET.Orders.Ready"}}{{#if rest}} · {{rest}} <img src="{{currency.icon}}" alt="">{{/if}}</span>
+      {{else}}<span class="badge">{{localize "POKEROLE_MARKET.Orders.Expected" at=due}}</span>{{/if}}
+    </li>
+    {{/each}}
+  </ul>
+  {{/if}}
+</div>

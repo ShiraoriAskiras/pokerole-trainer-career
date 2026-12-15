@@ -1,0 +1,138 @@
+<div class="prpm-app">
+  <div class="prpm-scroll">
+
+    <section class="prpm-panel">
+      <header class="prpm-panel-head">
+        <i class="fa-solid fa-user-group"></i>
+        <span>{{localize "PRPM.App.Opponents"}}</span>
+        <span class="prpm-panel-meta" data-preview="base"></span>
+      </header>
+      <div class="prpm-opponents">
+        {{#each opponents}}
+        <div class="prpm-opponent" data-index="{{@index}}" data-rank="{{rank}}">
+          <img class="prpm-opp-img" src="{{img}}" alt="">
+          <input type="text" data-field="name" value="{{name}}" placeholder="{{localize 'PRPM.App.OpponentName'}}">
+          <select data-field="rank" class="prpm-rank-select">{{selectOptions @root.rankOptions selected=rank}}</select>
+          <span class="prpm-money-field">
+            <input type="number" data-field="base" value="{{base}}" min="0" step="50">
+            <span>{{localize "PRPM.CurrencyShort"}}</span>
+          </span>
+          <button type="button" class="prpm-icon-btn" data-action="removeOpponent" data-index="{{@index}}" data-tooltip="{{localize 'PRPM.App.Remove'}}">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        {{else}}
+        <p class="prpm-empty">{{localize "PRPM.App.NoOpponents"}}</p>
+        {{/each}}
+      </div>
+      <div class="prpm-buttons">
+        <button type="button" data-action="addOpponent"><i class="fa-solid fa-plus"></i> {{localize "PRPM.App.AddOpponent"}}</button>
+        <button type="button" data-action="importTokens"><i class="fa-solid fa-crosshairs"></i> {{localize "PRPM.App.ImportTokens"}}</button>
+      </div>
+    </section>
+
+    <section class="prpm-panel">
+      <header class="prpm-panel-head">
+        <i class="fa-solid fa-star"></i>
+        <span>{{localize "PRPM.App.Modifiers"}}</span>
+        <span class="prpm-panel-meta"><i class="fa-solid fa-dice"></i> <span data-preview="metaPool"></span></span>
+      </header>
+      <div class="prpm-chips">
+        {{#each modifiers}}
+        <label class="prpm-chip">
+          <input type="checkbox" data-mod="{{id}}" {{checked checked}}>
+          <span class="prpm-chip-check"><i class="fa-solid fa-check"></i></span>
+          <span class="prpm-chip-label">{{label}}</span>
+          <span class="prpm-chip-effect">{{effect}}</span>
+        </label>
+        {{else}}
+        <p class="prpm-empty">{{localize "PRPM.App.NoModifiers"}}</p>
+        {{/each}}
+      </div>
+      <div class="prpm-extras">
+        <label class="prpm-field"><span><i class="fa-solid fa-dice-six"></i> {{localize "PRPM.App.ExtraDice"}}</span>
+          <input type="number" name="extraDice" value="{{extraDice}}" step="1"></label>
+        <label class="prpm-field"><span><i class="fa-solid fa-check"></i> {{localize "PRPM.App.ExtraSuccesses"}}</span>
+          <input type="number" name="extraSuccesses" value="{{extraSuccesses}}" step="1"></label>
+        <label class="prpm-field"><span><i class="fa-solid fa-percent"></i> {{localize "PRPM.App.CustomPercent"}}</span>
+          <input type="number" name="customPercent" value="{{customPercent}}" step="1"></label>
+        <label class="prpm-field"><span><i class="fa-solid fa-coins"></i> {{localize "PRPM.App.FlatBonus"}}</span>
+          <input type="number" name="flatBonus" value="{{flatBonus}}" step="1"></label>
+      </div>
+    </section>
+
+    <section class="prpm-panel">
+      <header class="prpm-panel-head">
+        <i class="fa-solid fa-users"></i>
+        <span>{{localize "PRPM.App.Recipients"}}</span>
+        <span class="prpm-panel-meta" data-preview="metaCount"></span>
+      </header>
+      <p class="prpm-hint">{{localize "PRPM.App.RecipientsHint"}}</p>
+      <div class="prpm-recipients-grid">
+        {{#each recipients}}
+        <div class="prpm-recipient{{#unless checked}} is-off{{/unless}}{{#unless hasActors}} no-actor{{/unless}}" data-index="{{@index}}" style="--prpm-user-color: {{color}}">
+          <label class="prpm-rec-head">
+            <input type="checkbox" data-field="checked" {{checked checked}} {{#unless hasActors}}disabled{{/unless}}>
+            <img class="prpm-avatar" data-avatar src="{{actorImg}}" alt="">
+            <span class="prpm-rec-name">
+              <strong>{{userName}}</strong>
+              {{#if offline}}<small class="prpm-offline">{{localize "PRPM.App.Offline"}}</small>{{/if}}
+            </span>
+          </label>
+          {{#if hasActors}}
+          <select data-field="actorId">{{selectOptions actorOptions selected=actorId}}</select>
+          {{else}}
+          <span class="prpm-muted prpm-no-trainer">{{localize "PRPM.App.NoTrainer"}}</span>
+          {{/if}}
+        </div>
+        {{else}}
+        <p class="prpm-empty">{{localize "PRPM.App.NoPlayers"}}</p>
+        {{/each}}
+      </div>
+      <div class="prpm-seg-row">
+        <span>{{localize "PRPM.App.Distribution"}}</span>
+        <div class="prpm-seg">
+          <label><input type="radio" name="distribution" value="split" {{checked distSplit}}><span><i class="fa-solid fa-divide"></i> {{localize "PRPM.App.DistSplit"}}</span></label>
+          <label><input type="radio" name="distribution" value="each" {{#unless distSplit}}checked{{/unless}}><span><i class="fa-solid fa-clone"></i> {{localize "PRPM.App.DistEach"}}</span></label>
+        </div>
+      </div>
+    </section>
+
+    <section class="prpm-panel prpm-receipt">
+      <header class="prpm-panel-head">
+        <i class="fa-solid fa-receipt"></i>
+        <span>{{localize "PRPM.App.Result"}}</span>
+      </header>
+      <div class="prpm-line"><span>{{localize "PRPM.App.Base"}}</span><span data-preview="base"></span></div>
+      <div class="prpm-line"><span>{{localize "PRPM.App.Pool"}}</span><span data-preview="pool"></span></div>
+      <div class="prpm-line"><span>{{localize "PRPM.App.RollResult"}}</span><span class="prpm-dice" data-preview="roll"></span></div>
+      <div class="prpm-line"><span>{{localize "PRPM.App.Successes"}}</span><span data-preview="successes"></span></div>
+      <div class="prpm-line"><span>{{localize "PRPM.App.SuccessBonus"}}</span><span data-preview="bonus"></span></div>
+      <div class="prpm-line"><span>{{localize "PRPM.App.Bonus"}}</span><span data-preview="percent"></span></div>
+      <div class="prpm-line"><span>{{localize "PRPM.App.PerRecipient"}} (<span data-preview="count"></span>)</span><span data-preview="each"></span></div>
+      <p class="prpm-warning" data-preview="warning" hidden></p>
+
+      <label class="prpm-toggle">
+        <input type="checkbox" name="playerRoll" {{checked playerRoll}}>
+        <span class="prpm-switch"></span>
+        <span class="prpm-toggle-text">
+          <strong><i class="fa-solid fa-dice"></i> {{localize "PRPM.App.PlayerRoll"}}</strong>
+          <small>{{localize "PRPM.App.PlayerRollHint"}}</small>
+        </span>
+      </label>
+    </section>
+  </div>
+
+  <footer class="prpm-footer">
+    <div class="prpm-total-box">
+      <span class="prpm-total-label">{{localize "PRPM.App.Total"}}</span>
+      <strong class="prpm-total-value" data-preview="total"></strong>
+      <small class="prpm-total-avg" data-preview="avg"></small>
+    </div>
+    <div class="prpm-footer-buttons">
+      <button type="button" class="prpm-icon-btn" data-action="openConfig" data-tooltip="{{localize 'PRPM.App.Config'}}"><i class="fa-solid fa-gear"></i></button>
+      <button type="button" data-action="roll"><i class="fa-solid fa-dice"></i> {{localize "PRPM.App.Roll"}}</button>
+      <button type="button" data-action="award" class="prpm-primary"><i class="fa-solid fa-sack-dollar"></i> <span data-preview="awardLabel">{{localize "PRPM.App.Award"}}</span></button>
+    </div>
+  </footer>
+</div>

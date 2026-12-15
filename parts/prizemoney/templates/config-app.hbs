@@ -1,0 +1,56 @@
+<div class="prpm-config prpm-scroll">
+  <section class="prpm-panel">
+    <header class="prpm-panel-head"><i class="fa-solid fa-dice"></i><span>{{localize "PRPM.Config.Dice"}}</span></header>
+    <div class="prpm-rank-grid prpm-three">
+      <label class="prpm-field"><span>{{localize "PRPM.Config.BaseDice"}}</span>
+        <input type="number" name="baseDice" value="{{baseDice}}" min="0" step="1"></label>
+      <label class="prpm-field"><span>{{localize "PRPM.Config.Threshold"}}</span>
+        <input type="number" name="threshold" value="{{threshold}}" min="1" max="6" step="1"></label>
+      <label class="prpm-field"><span>{{localize "PRPM.Config.SuccessValue"}}</span>
+        <input type="number" name="successValue" value="{{successValue}}" min="0" step="10"></label>
+    </div>
+  </section>
+
+  <section class="prpm-panel">
+    <header class="prpm-panel-head"><i class="fa-solid fa-ranking-star"></i><span>{{localize "PRPM.Config.RankBase"}}</span></header>
+    <p class="prpm-hint">{{localize "PRPM.Config.RankBaseHint"}}</p>
+    <div class="prpm-rank-grid">
+      {{#each ranks}}
+      <label class="prpm-field prpm-rank-field" data-rank="{{key}}">
+        <span class="prpm-rank-badge">{{label}}</span>
+        <input type="number" name="rankBase.{{key}}" value="{{base}}" min="0" step="50">
+      </label>
+      {{/each}}
+    </div>
+  </section>
+
+  <section class="prpm-panel">
+    <header class="prpm-panel-head"><i class="fa-solid fa-star"></i><span>{{localize "PRPM.Config.Modifiers"}}</span></header>
+    <p class="prpm-hint">{{localize "PRPM.Config.ModifiersHint"}}</p>
+    <div class="prpm-mod-table">
+      <div class="prpm-mod-row prpm-mod-head">
+        <span>{{localize "PRPM.Config.LabelDe"}}</span>
+        <span>{{localize "PRPM.Config.LabelEn"}}</span>
+        <span data-tooltip="{{localize 'PRPM.Config.ColDiceHint'}}"><i class="fa-solid fa-dice-six"></i></span>
+        <span data-tooltip="{{localize 'PRPM.Config.ColSuccessesHint'}}"><i class="fa-solid fa-check"></i></span>
+        <span><i class="fa-solid fa-percent"></i></span>
+        <span></span>
+      </div>
+      {{#each modifiers}}
+      <div class="prpm-mod-row">
+        <input type="hidden" name="modifiers.{{@index}}.id" value="{{id}}">
+        <input type="text" name="modifiers.{{@index}}.labelDe" value="{{labelDe}}">
+        <input type="text" name="modifiers.{{@index}}.labelEn" value="{{labelEn}}">
+        <input type="number" name="modifiers.{{@index}}.dice" value="{{dice}}" step="1">
+        <input type="number" name="modifiers.{{@index}}.successes" value="{{successes}}" step="1">
+        <input type="number" name="modifiers.{{@index}}.percent" value="{{percent}}" step="1">
+        <button type="button" class="prpm-icon-btn" data-action="removeModifier" data-index="{{@index}}"><i class="fa-solid fa-trash"></i></button>
+      </div>
+      {{/each}}
+    </div>
+    <div class="prpm-buttons">
+      <button type="button" data-action="addModifier"><i class="fa-solid fa-plus"></i> {{localize "PRPM.Config.AddModifier"}}</button>
+      <button type="button" data-action="resetDefaults"><i class="fa-solid fa-rotate-left"></i> {{localize "PRPM.Config.Reset"}}</button>
+    </div>
+  </section>
+</div>

@@ -1,0 +1,18 @@
+<div class="currency-content">
+  <p class="hint">{{localize "POKEROLE_MARKET.Currency.ConfigHint"}}</p>
+  <ol class="currency-list">
+    <li class="currency-row fixed">
+      <img src="systems/pokerole/images/icons/money.png" alt="">
+      <span class="currency-fixed">{{localize "POKEROLE_MARKET.Currency.Pokedollar"}}</span>
+      <span class="muted">{{localize "POKEROLE_MARKET.Currency.Builtin"}}</span>
+    </li>
+    {{#each currencies}}
+    <li class="currency-row" data-currency-id="{{id}}">
+      <img src="{{icon}}" alt="" data-action="pickIcon" data-tooltip="{{localize "POKEROLE_MARKET.Currency.PickIcon"}}">
+      <input class="currency-name" type="text" value="{{name}}">
+      <a data-action="deleteCurrency" data-tooltip="{{localize "POKEROLE_MARKET.Merchant.Delete"}}"><i class="fas fa-trash"></i></a>
+    </li>
+    {{/each}}
+  </ol>
+  <button type="button" data-action="addCurrency"><i class="fas fa-plus"></i> {{localize "POKEROLE_MARKET.Currency.Add"}}</button>
+</div>

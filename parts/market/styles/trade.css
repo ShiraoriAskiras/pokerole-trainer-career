@@ -1,0 +1,630 @@
+.pokerole-market {
+  --pt-accent: #d33a3a;
+  --pt-ready: #2f9e5b;
+  --pt-panel: rgba(255, 255, 255, 0.55);
+  --pt-border: rgba(0, 0, 0, 0.18);
+  --pt-muted: rgba(0, 0, 0, 0.55);
+  --pt-slot: rgba(0, 0, 0, 0.06);
+  min-width: 620px;
+}
+.pokerole-market.theme-dark,
+.theme-dark .pokerole-market {
+  --pt-panel: rgba(255, 255, 255, 0.05);
+  --pt-border: rgba(255, 255, 255, 0.16);
+  --pt-muted: rgba(255, 255, 255, 0.6);
+  --pt-slot: rgba(255, 255, 255, 0.06);
+}
+
+.pokerole-market .window-content { padding: 0.6rem; }
+.pokerole-market .trade-content { display: flex; flex-direction: column; gap: 0.6rem; }
+.pokerole-market .trade-content.is-locked { opacity: 0.75; pointer-events: none; }
+.pokerole-market .trade-content.is-locked .trade-footer .cancel { pointer-events: auto; }
+
+.pokerole-market .trade-offers {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 0.5rem;
+  align-items: stretch;
+}
+.pokerole-market .trade-arrows {
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem; color: var(--pt-accent);
+}
+
+.pokerole-market .trade-side {
+  display: flex; flex-direction: column;
+  border: 2px solid var(--pt-border);
+  border-radius: 10px;
+  background: var(--pt-panel);
+  overflow: hidden;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.pokerole-market .trade-side.is-ready {
+  border-color: var(--pt-ready);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--pt-ready) 35%, transparent);
+}
+.pokerole-market .trade-side.drag-over { border-style: dashed; border-color: var(--pt-accent); }
+.pokerole-market .trade-side.just-changed { animation: pt-flash 0.9s ease-out; }
+@keyframes pt-flash {
+  0% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--pt-accent) 70%, transparent); }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+
+.pokerole-market .side-header {
+  display: flex; align-items: center; gap: 0.5rem;
+  padding: 0.4rem 0.5rem;
+  background: linear-gradient(90deg, var(--pt-accent), color-mix(in srgb, var(--pt-accent) 70%, black));
+  color: #fff;
+}
+.pokerole-market .side-header .portrait {
+  width: 36px; height: 36px; border-radius: 50%;
+  object-fit: cover; border: 2px solid #fff; background: #fff;
+}
+.pokerole-market .side-header .who { flex: 1; min-width: 0; }
+.pokerole-market .side-header h3 {
+  margin: 0; border: none; font-size: 1rem; color: #fff;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.pokerole-market .side-header .sub { font-size: 0.75rem; opacity: 0.9; }
+.pokerole-market .ready-badge {
+  width: 24px; height: 24px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(255, 255, 255, 0.25); color: transparent;
+}
+.pokerole-market .is-ready .ready-badge { background: var(--pt-ready); color: #fff; }
+
+.pokerole-market .offer-items {
+  list-style: none; margin: 0; padding: 0.35rem;
+  flex: 1; min-height: 130px; max-height: 220px; overflow-y: auto;
+  display: flex; flex-direction: column; gap: 0.25rem;
+}
+.pokerole-market .offer-item {
+  display: flex; align-items: center; gap: 0.4rem;
+  padding: 0.2rem 0.35rem; border-radius: 6px; background: var(--pt-slot);
+}
+.pokerole-market .offer-item img { width: 26px; height: 26px; border: none; object-fit: contain; }
+.pokerole-market .offer-item .name { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pokerole-market .offer-item input.qty { width: 3.4rem; height: 1.6rem; text-align: center; }
+.pokerole-market .offer-item .max,
+.pokerole-market .money-row .max { font-size: 0.75rem; color: var(--pt-muted); }
+.pokerole-market .offer-item .qty-ro { font-weight: bold; }
+.pokerole-market .offer-item .remove { color: var(--pt-muted); padding: 0 0.2rem; }
+.pokerole-market .offer-item .remove:hover { color: var(--pt-accent); }
+.pokerole-market .offer-items .empty {
+  margin: auto; text-align: center; font-style: italic; color: var(--pt-muted); padding: 0.8rem;
+}
+
+.pokerole-market .money-row {
+  display: flex; align-items: center; gap: 0.4rem;
+  padding: 0.35rem 0.5rem; border-top: 1px solid var(--pt-border);
+}
+.pokerole-market .money-row img { width: 24px; height: 24px; border: none; }
+.pokerole-market .money-row input { width: 7rem; height: 1.7rem; }
+.pokerole-market .money-row .money-ro { font-weight: bold; font-size: 1.05rem; }
+
+.pokerole-market .inventory {
+  border: 1px solid var(--pt-border); border-radius: 10px;
+  padding: 0.4rem 0.5rem; background: var(--pt-panel);
+}
+.pokerole-market .inventory header { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.35rem; }
+.pokerole-market .inventory h4 { margin: 0; flex: 1; border: none; }
+.pokerole-market .inventory .inventory-search { max-width: 220px; height: 1.7rem; }
+.pokerole-market .inventory-grid {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 0.35rem;
+  max-height: 190px; overflow-y: auto;
+}
+.pokerole-market .inv-item {
+  position: relative; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; gap: 0.15rem;
+  padding: 0.35rem 0.2rem; border-radius: 8px;
+  background: var(--pt-slot); border: 1px solid transparent;
+  transition: transform 0.1s, border-color 0.1s;
+}
+.pokerole-market .inv-item[hidden] { display: none; }
+.pokerole-market .inv-item:hover { border-color: var(--pt-accent); transform: translateY(-1px); }
+.pokerole-market .inv-item img { width: 34px; height: 34px; border: none; object-fit: contain; }
+.pokerole-market .inv-item .inv-qty {
+  position: absolute; top: 2px; right: 4px;
+  font-size: 0.7rem; font-weight: bold;
+  background: var(--pt-accent); color: #fff; border-radius: 8px; padding: 0 0.3rem;
+}
+.pokerole-market .inv-item .inv-name {
+  font-size: 0.72rem; text-align: center; line-height: 1.1;
+  width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.pokerole-market .inventory-grid .empty { grid-column: 1 / -1; font-style: italic; color: var(--pt-muted); }
+.pokerole-market .inventory .hint { margin: 0.3rem 0 0; font-size: 0.72rem; color: var(--pt-muted); }
+
+.pokerole-market .trade-footer { display: flex; align-items: center; gap: 0.5rem; }
+.pokerole-market .trade-footer .status { flex: 1; margin: 0; font-size: 0.85rem; }
+.pokerole-market .trade-footer button { flex: 0 0 auto; width: auto; padding: 0 0.9rem; }
+.pokerole-market .trade-footer button.ready.active { background: var(--pt-ready); color: #fff; border-color: var(--pt-ready); }
+
+.pokerole-market-log h3 { font-size: 1rem; margin: 0 0 0.3rem; }
+.pokerole-market-log .side { margin-bottom: 0.3rem; }
+.pokerole-market-log ul { list-style: none; margin: 0.15rem 0 0; padding-left: 0.4rem; }
+.pokerole-market-log li { display: flex; align-items: center; gap: 0.3rem; }
+.pokerole-market-log li img { border: none; }
+.pokerole-market-log .nothing { font-style: italic; opacity: 0.7; }
+
+.merchant-sheet .window-content { padding: 0; }
+.merchant-sheet .merchant-editor {
+  display: flex; flex-direction: column; gap: 0.5rem;
+  padding: 0.6rem; height: 100%; overflow: hidden;
+}
+.merchant-sheet .merchant-editor.drag-over { outline: 2px dashed var(--pt-accent); outline-offset: -4px; }
+
+.merchant-sheet .merchant-head { display: flex; align-items: center; gap: 0.6rem; }
+.merchant-sheet .merchant-img {
+  width: 64px; height: 64px; border-radius: 10px; object-fit: cover;
+  border: 2px solid var(--pt-accent); cursor: pointer; background: var(--pt-slot);
+}
+.merchant-sheet .head-fields { flex: 1; display: flex; flex-direction: column; gap: 0.3rem; }
+.merchant-sheet .head-row { display: grid; grid-template-columns: 1fr 1.6fr; gap: 0.3rem; }
+.merchant-sheet .merchant-name { font-size: 1.3rem; font-weight: bold; height: 2rem; }
+.merchant-sheet .open-toggle {
+  display: flex; align-items: center; gap: 0.35rem; cursor: pointer;
+  padding: 0.35rem 0.7rem; border-radius: 20px; font-weight: bold;
+  background: var(--pt-slot); border: 2px solid var(--pt-border);
+}
+.merchant-sheet .open-toggle input { display: none; }
+.merchant-sheet .open-toggle.is-open { border-color: var(--pt-ready); color: var(--pt-ready); }
+
+.merchant-sheet .merchant-settings { border: 1px solid var(--pt-border); border-radius: 10px; margin: 0; }
+.merchant-sheet .settings-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.3rem 1rem; align-items: center; }
+.merchant-sheet .settings-grid label { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+.merchant-sheet .settings-grid label.check { justify-content: flex-start; }
+.merchant-sheet .settings-grid input[type=number] { width: 5.5rem; }
+.merchant-sheet .money-input { display: flex; align-items: center; gap: 0.3rem; }
+.merchant-sheet .money-input img { width: 20px; height: 20px; border: none; }
+.merchant-sheet .notes { display: flex; flex-direction: column; gap: 0.2rem; margin-top: 0.35rem; }
+.merchant-sheet .progress-hint { font-size: 0.85rem; color: var(--pt-muted); }
+
+.merchant-sheet .tab-body { flex: 1; overflow-y: auto; min-height: 0; display: flex; flex-direction: column; gap: 0.7rem; padding-right: 0.2rem; }
+.merchant-sheet .sheet-tabs { display: flex; align-items: center; gap: 0.3rem; border-bottom: 2px solid var(--pt-border); padding-bottom: 0.35rem; }
+.merchant-sheet .sheet-tabs a { padding: 0.25rem 0.7rem; border-radius: 16px; background: var(--pt-slot); font-weight: bold; white-space: nowrap; }
+.merchant-sheet .sheet-tabs a.active { background: var(--pt-accent); color: #fff; }
+.merchant-sheet .sheet-tabs .progress-hint { margin-left: auto; }
+.merchant-sheet .offer-section header { display: flex; align-items: baseline; gap: 0.6rem; flex-wrap: wrap; }
+.merchant-sheet .offer-section h3 { margin: 0; border: none; }
+.merchant-sheet .hint { font-size: 0.75rem; color: var(--pt-muted); margin: 0.2rem 0; }
+
+.merchant-sheet .offer-header,
+.merchant-sheet .row-main {
+  display: grid; grid-template-columns: 14px 28px 1fr 4.6rem 3.4rem 3.4rem 4.4rem 4.6rem;
+  align-items: center; gap: 0.4rem;
+}
+.merchant-sheet .offer-header { font-size: 0.75rem; font-weight: bold; color: var(--pt-muted); padding: 0 0.35rem 0.15rem; border-bottom: 1px solid var(--pt-border); }
+.merchant-sheet .offer-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.15rem; }
+.merchant-sheet .offer-row { border-radius: 6px; padding: 0.15rem 0.35rem; }
+.merchant-sheet .offer-row:nth-child(odd) { background: var(--pt-slot); }
+.merchant-sheet .offer-row.is-expanded { outline: 1px solid var(--pt-border); }
+.merchant-sheet .offer-row.is-hidden .row-main { opacity: 0.5; }
+.merchant-sheet .row-main img { width: 26px; height: 26px; border: none; object-fit: contain; }
+.merchant-sheet .expand { color: var(--pt-muted); font-size: 0.75rem; }
+.merchant-sheet .name-cell { min-width: 0; display: flex; flex-direction: column; }
+.merchant-sheet .name-cell .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.merchant-sheet .badges { display: flex; gap: 0.25rem; flex-wrap: wrap; }
+.merchant-sheet .badge { font-size: 0.68rem; padding: 0 0.35rem; border-radius: 8px; background: var(--pt-border); white-space: nowrap; }
+.merchant-sheet .badge.progress.locked { background: var(--pt-accent); color: #fff; }
+.merchant-sheet .row-main input { width: 100%; height: 1.6rem; text-align: center; }
+.merchant-sheet .price { text-align: center; font-weight: bold; }
+.merchant-sheet .price.muted { font-weight: normal; color: var(--pt-muted); }
+.merchant-sheet .infinite { display: block; text-align: center; font-size: 1.1rem; }
+.merchant-sheet .cost-chip { display: flex; align-items: center; justify-content: center; gap: 0.2rem; font-weight: bold; }
+.merchant-sheet .cost-chip img { width: 20px; height: 20px; }
+.merchant-sheet .row-controls { display: flex; justify-content: flex-end; gap: 0.45rem; }
+.merchant-sheet .row-controls a { color: var(--pt-muted); }
+.merchant-sheet .row-controls a.active { color: var(--pt-accent); }
+
+.merchant-sheet .row-details {
+  display: grid; grid-template-columns: repeat(4, auto) 1fr; gap: 0.6rem; align-items: center;
+  padding: 0.35rem 0 0.25rem 2.6rem;
+}
+.merchant-sheet .row-details label { display: flex; align-items: center; gap: 0.35rem; font-size: 0.8rem; }
+.merchant-sheet .row-details input[type=number] { width: 3.6rem; height: 1.6rem; }
+.merchant-sheet .cost-drop {
+  display: flex; align-items: center; gap: 0.35rem; min-height: 2rem;
+  padding: 0.15rem 0.5rem; border: 1px dashed var(--pt-border); border-radius: 8px; font-size: 0.8rem;
+}
+.merchant-sheet .cost-drop.hover { border-color: var(--pt-accent); background: color-mix(in srgb, var(--pt-accent) 12%, transparent); }
+.merchant-sheet .cost-drop.has-cost { border-style: solid; }
+.merchant-sheet .cost-drop img { width: 22px; height: 22px; border: none; }
+.merchant-sheet .cost-drop .cost-name { flex: 1; font-weight: bold; }
+.merchant-sheet .cost-drop .cost-hint { color: var(--pt-muted); }
+.merchant-sheet .cost-drop input { width: 3.4rem; height: 1.5rem; }
+.merchant-sheet .offer-list .empty { padding: 1rem; text-align: center; font-style: italic; color: var(--pt-muted); }
+
+.pokerole-shop .window-content { padding: 0.6rem; }
+.pokerole-shop .shop-content { display: flex; flex-direction: column; gap: 0.6rem; height: 100%; }
+
+.pokerole-shop .shop-head { display: flex; align-items: center; gap: 0.8rem; }
+.pokerole-shop .merchant-img {
+  width: 72px; height: 72px; border-radius: 50%; object-fit: cover;
+  border: 3px solid var(--pt-accent); background: var(--pt-slot); flex: 0 0 auto;
+}
+.pokerole-shop .bubble {
+  position: relative; flex: 1; padding: 0.55rem 0.8rem; border-radius: 12px;
+  background: var(--pt-panel); border: 2px solid var(--pt-border); font-style: italic;
+}
+.pokerole-shop .bubble::before {
+  content: ""; position: absolute; left: -10px; top: 50%; transform: translateY(-50%);
+  border: 8px solid transparent; border-right-color: var(--pt-border); border-left: 0;
+}
+.pokerole-shop .shop-closed {
+  flex: 1; display: flex; align-items: center; justify-content: center; gap: 0.6rem;
+  font-size: 1.3rem; color: var(--pt-muted);
+}
+
+.pokerole-shop .shop-main { flex: 1; display: grid; grid-template-columns: 1fr 290px; gap: 0.6rem; min-height: 0; }
+.pokerole-shop .shop-browse,
+.pokerole-shop .shop-basket {
+  display: flex; flex-direction: column; min-height: 0;
+  border: 1px solid var(--pt-border); border-radius: 10px; background: var(--pt-panel); padding: 0.5rem;
+}
+
+.pokerole-shop .shop-tabs { display: flex; align-items: center; gap: 0.3rem; margin-bottom: 0.45rem; }
+.pokerole-shop .shop-tabs a {
+  padding: 0.25rem 0.75rem; border-radius: 16px; background: var(--pt-slot); font-weight: bold;
+}
+.pokerole-shop .shop-tabs a.active { background: var(--pt-accent); color: #fff; }
+.pokerole-shop .shop-search { margin-left: auto; max-width: 180px; height: 1.7rem; }
+
+.pokerole-shop .shop-scroll { flex: 1; overflow-y: auto; min-height: 0; display: flex; flex-direction: column; gap: 0.5rem; }
+.pokerole-shop .shop-scroll > .empty { font-style: italic; color: var(--pt-muted); padding: 1rem; margin: 0; }
+.pokerole-shop .shop-group[hidden] { display: none; }
+.pokerole-shop .pocket-heading,
+.merchant-sheet .pocket-heading {
+  margin: 0.2rem 0 0.25rem; padding-bottom: 0.1rem; border: none; border-bottom: 1px solid var(--pt-border);
+  font-size: 0.8rem; font-weight: bold; text-transform: uppercase; letter-spacing: 0.04em; color: var(--pt-muted);
+}
+.merchant-sheet .pocket-heading { margin-top: 0.5rem; }
+.merchant-sheet .pocket-heading .count {
+  margin-left: 0.3rem; padding: 0 0.4rem; border-radius: 8px; background: var(--pt-slot); font-size: 0.7rem;
+}
+.pokerole-shop .shop-grid {
+  list-style: none; margin: 0; padding: 0; align-content: start;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 0.4rem;
+}
+.pokerole-shop .shop-item {
+  position: relative; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; gap: 0.15rem;
+  padding: 0.45rem 0.3rem; border-radius: 10px; background: var(--pt-slot);
+  border: 1px solid transparent; transition: transform 0.1s, border-color 0.1s;
+}
+.pokerole-shop .shop-item[hidden] { display: none; }
+.pokerole-shop .shop-item:hover { border-color: var(--pt-accent); transform: translateY(-1px); }
+.pokerole-shop .shop-item.sold-out { opacity: 0.4; cursor: not-allowed; transform: none; border-color: transparent; }
+.pokerole-shop .shop-item > img { width: 40px; height: 40px; border: none; object-fit: contain; }
+.pokerole-shop .shop-item .item-name {
+  font-size: 0.75rem; text-align: center; width: 100%;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.pokerole-shop .shop-item .item-price { display: flex; align-items: center; gap: 0.2rem; font-weight: bold; font-size: 0.85rem; }
+.pokerole-shop .item-price img,
+.pokerole-shop .wallet img,
+.pokerole-shop .totals img { width: 16px; height: 16px; border: none; vertical-align: middle; }
+.pokerole-shop .stock-badge {
+  position: absolute; top: 3px; right: 5px; font-size: 0.7rem; font-weight: bold;
+  background: var(--pt-accent); color: #fff; border-radius: 8px; padding: 0 0.35rem;
+}
+.pokerole-shop .shop-grid .empty { grid-column: 1 / -1; font-style: italic; color: var(--pt-muted); padding: 1rem; }
+.pokerole-shop .hint { margin: 0.3rem 0 0; font-size: 0.72rem; color: var(--pt-muted); }
+
+.pokerole-shop .buyer { display: flex; align-items: center; gap: 0.4rem; padding-bottom: 0.4rem; border-bottom: 1px solid var(--pt-border); }
+.pokerole-shop .buyer select { flex: 1; }
+.pokerole-shop .buyer strong { flex: 1; }
+.pokerole-shop .wallet { font-weight: bold; display: flex; align-items: center; gap: 0.2rem; }
+.pokerole-shop .shop-basket h4 { margin: 0.4rem 0 0.2rem; border: none; }
+.pokerole-shop .basket-lines { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 0.2rem; }
+.pokerole-shop .basket-group { font-size: 0.72rem; font-weight: bold; text-transform: uppercase; color: var(--pt-muted); margin-top: 0.2rem; }
+.pokerole-shop .basket-line {
+  display: grid; grid-template-columns: 22px 1fr 3rem 3.6rem 1rem; align-items: center; gap: 0.3rem;
+  padding: 0.15rem 0.25rem; border-radius: 6px; background: var(--pt-slot);
+}
+.pokerole-shop .basket-line img { width: 22px; height: 22px; border: none; object-fit: contain; }
+.pokerole-shop .basket-line .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.85rem; }
+.pokerole-shop .basket-line input.qty { height: 1.5rem; text-align: center; }
+.pokerole-shop .basket-line a { color: var(--pt-muted); }
+.pokerole-shop .line-total { text-align: right; font-weight: bold; }
+.pokerole-shop .plus { color: var(--pt-ready); }
+.pokerole-shop .minus { color: var(--pt-accent); }
+.pokerole-shop .basket-lines .empty { font-style: italic; color: var(--pt-muted); margin: auto; }
+
+.pokerole-shop .totals {
+  display: grid; grid-template-columns: 1fr auto; gap: 0.15rem 0.5rem; margin: 0.4rem 0 0;
+  padding-top: 0.4rem; border-top: 1px solid var(--pt-border);
+}
+.pokerole-shop .totals dt { margin: 0; }
+.pokerole-shop .totals dd { margin: 0; text-align: right; font-weight: bold; }
+.pokerole-shop .warn { color: var(--pt-accent); font-size: 0.8rem; margin: 0.2rem 0 0; }
+.pokerole-shop .basket-buttons { display: flex; gap: 0.4rem; margin-top: 0.4rem; }
+.pokerole-shop .basket-buttons button.checkout:not(:disabled) { background: var(--pt-ready); color: #fff; border-color: var(--pt-ready); }
+
+.pokerole-market-log .price { margin-left: auto; opacity: 0.8; }
+.pokerole-market-log .total { margin: 0.2rem 0 0; display: flex; align-items: center; gap: 0.3rem; }
+
+.pokerole-shop .item-price.cost img { width: 18px; height: 18px; }
+.pokerole-shop .line-total.cost { font-size: 0.75rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--pt-muted); }
+.pokerole-shop .item-costs { margin-top: 0.3rem; display: flex; flex-direction: column; gap: 0.15rem; }
+.pokerole-shop .item-cost { display: grid; grid-template-columns: 22px 1fr auto; gap: 0.3rem; align-items: center; font-size: 0.85rem; }
+.pokerole-shop .item-cost img { width: 20px; height: 20px; border: none; }
+.pokerole-shop .item-cost .need { font-weight: bold; }
+.pokerole-shop .item-cost.missing .need { color: var(--pt-accent); }
+
+.pokerole-market.black-market {
+  --pt-accent: #8b5cf6;
+  --pt-panel: rgba(20, 14, 32, 0.88);
+  --pt-border: rgba(139, 92, 246, 0.35);
+  --pt-muted: rgba(220, 210, 255, 0.6);
+  --pt-slot: rgba(139, 92, 246, 0.12);
+}
+.pokerole-shop.black-market .window-content {
+  background: radial-gradient(circle at top, #2a1d45, #0f0a1a 70%);
+  color: #e9e4ff;
+}
+.pokerole-shop.black-market .bubble { font-family: monospace; }
+.pokerole-shop.black-market .merchant-img { filter: grayscale(0.4) contrast(1.1); }
+.pokerole-shop.black-market input,
+.pokerole-shop.black-market select { color: #e9e4ff; background: rgba(0, 0, 0, 0.35); }
+
+.merchant-monitor .window-content { padding: 0.6rem; }
+.merchant-monitor .monitor-content { display: flex; flex-direction: column; gap: 0.6rem; height: 100%; }
+.merchant-monitor .progress-panel {
+  display: grid; grid-template-columns: auto 1fr; gap: 0.35rem 1rem; align-items: center;
+  padding: 0.6rem; border-radius: 10px; border: 2px solid var(--pt-accent); background: var(--pt-panel);
+}
+.merchant-monitor .progress-counter { display: flex; align-items: center; gap: 0.35rem; grid-row: span 2; }
+.merchant-monitor .progress-counter .label { font-weight: bold; margin-right: 0.3rem; }
+.merchant-monitor .progress-counter button { width: 2rem; height: 2rem; flex: 0 0 auto; }
+.merchant-monitor .progress-input { width: 3.6rem; height: 2.2rem; text-align: center; font-size: 1.4rem; font-weight: bold; }
+.merchant-monitor .milestone { display: flex; align-items: center; gap: 0.4rem; }
+.merchant-monitor .milestone input { flex: 1; }
+.merchant-monitor .next { margin: 0; font-size: 0.85rem; color: var(--pt-muted); }
+.merchant-monitor .announce { grid-column: 1 / -1; display: flex; align-items: center; gap: 0.35rem; font-size: 0.85rem; }
+
+.merchant-monitor .monitor-head { display: flex; align-items: center; gap: 0.5rem; }
+.merchant-monitor .monitor-head h3 { margin: 0; flex: 1; border: none; }
+.merchant-monitor .monitor-head button { flex: 0 0 auto; width: auto; padding: 0 0.8rem; }
+.merchant-monitor .monitor-list { list-style: none; margin: 0; padding: 0; flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 0.35rem; }
+.merchant-monitor .monitor-row {
+  display: grid; grid-template-columns: 48px 1fr auto; gap: 0.6rem; align-items: center;
+  padding: 0.4rem 0.5rem; border-radius: 10px; background: var(--pt-panel); border: 1px solid var(--pt-border);
+}
+.merchant-monitor .monitor-row.is-closed { opacity: 0.6; }
+.merchant-monitor .monitor-row.black-market { border-color: #8b5cf6; }
+.merchant-monitor .m-img { width: 48px; height: 48px; border-radius: 8px; object-fit: cover; cursor: pointer; border: 1px solid var(--pt-border); }
+.merchant-monitor .m-main { min-width: 0; display: flex; flex-direction: column; gap: 0.15rem; }
+.merchant-monitor .m-title { display: flex; align-items: center; gap: 0.45rem; font-weight: bold; }
+.merchant-monitor .m-location { font-weight: normal; font-size: 0.8rem; color: var(--pt-muted); }
+.merchant-monitor .m-scenes { display: flex; flex-wrap: wrap; gap: 0.25rem; font-size: 0.75rem; }
+.merchant-monitor .scene-chip { padding: 0 0.45rem; border-radius: 10px; background: var(--pt-slot); }
+.merchant-monitor .scene-chip.active { background: var(--pt-accent); color: #fff; }
+.merchant-monitor .m-stats { display: flex; flex-wrap: wrap; gap: 0.7rem; font-size: 0.78rem; }
+.merchant-monitor .m-stats .locked { color: var(--pt-accent); }
+.merchant-monitor .muted { color: var(--pt-muted); font-style: italic; }
+.merchant-monitor .m-actions { display: flex; gap: 0.3rem; }
+.merchant-monitor .m-actions button { width: auto; padding: 0 0.6rem; white-space: nowrap; }
+.merchant-monitor .open-btn.is-open { color: var(--pt-ready); border-color: var(--pt-ready); }
+.merchant-monitor .monitor-list .empty { padding: 1.5rem; text-align: center; font-style: italic; color: var(--pt-muted); }
+
+#actors .pokerole-merchant-monitor { flex: 1 1 100%; }
+
+.merchant-sheet .rep-settings { border: 1px solid var(--pt-border); border-radius: 10px; margin: 0; }
+.merchant-sheet .tier-list { display: flex; flex-direction: column; gap: 0.25rem; margin-top: 0.4rem; }
+.merchant-sheet .tier-row { display: grid; grid-template-columns: 1fr 7rem 6rem 1.2rem; gap: 0.4rem; align-items: center; }
+.merchant-sheet .tier-header { font-size: 0.75rem; font-weight: bold; color: var(--pt-muted); }
+.merchant-sheet .tier-row .pct { display: flex; align-items: center; gap: 0.2rem; }
+.merchant-sheet .tier-row input[type=number] { width: 100%; }
+.merchant-sheet .tier-list button { align-self: flex-start; width: auto; padding: 0 0.8rem; }
+.merchant-sheet .customers header { display: flex; align-items: baseline; gap: 0.6rem; flex-wrap: wrap; }
+.merchant-sheet .customers h3 { margin: 0; border: none; }
+.merchant-sheet .customer-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.25rem; }
+.merchant-sheet .customer {
+  display: grid; grid-template-columns: 36px 1fr auto 3rem; gap: 0.5rem; align-items: center;
+  padding: 0.3rem 0.4rem; border-radius: 8px; background: var(--pt-slot);
+}
+.merchant-sheet .customer img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; border: 1px solid var(--pt-border); cursor: pointer; }
+.merchant-sheet .c-main { display: flex; flex-direction: column; min-width: 0; }
+.merchant-sheet .c-tier { font-size: 0.8rem; }
+.merchant-sheet .c-breakdown { font-size: 0.72rem; color: var(--pt-muted); }
+.merchant-sheet .c-points { display: flex; align-items: center; gap: 0.3rem; }
+.merchant-sheet .c-points input { width: 3.5rem; height: 1.6rem; text-align: center; }
+.merchant-sheet .c-total { font-size: 1.2rem; font-weight: bold; text-align: center; color: var(--pt-accent); }
+.merchant-sheet .customer-list .empty,
+.merchant-sheet .history-list .empty { padding: 1rem; text-align: center; font-style: italic; color: var(--pt-muted); }
+
+.merchant-sheet .history-tools { display: flex; gap: 0.4rem; align-items: center; }
+.merchant-sheet .history-tools select { flex: 1; }
+.merchant-sheet .history-tools button { flex: 0 0 auto; width: auto; padding: 0 0.7rem; }
+.merchant-sheet .history-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.35rem; }
+.merchant-sheet .history-entry { padding: 0.35rem 0.5rem; border-radius: 8px; background: var(--pt-slot); }
+.merchant-sheet .history-entry header { display: flex; align-items: baseline; gap: 0.4rem; }
+.merchant-sheet .history-entry .h-date { margin-left: auto; font-size: 0.75rem; color: var(--pt-muted); }
+.merchant-sheet .history-entry .h-net { font-weight: bold; min-width: 3.5rem; text-align: right; }
+.merchant-sheet .history-entry ul { list-style: none; margin: 0.2rem 0 0; padding: 0; font-size: 0.82rem; }
+.merchant-sheet .history-entry li { display: flex; align-items: center; gap: 0.3rem; }
+.merchant-sheet .history-entry li img { width: 18px; height: 18px; border: none; }
+.merchant-sheet .muted { color: var(--pt-muted); }
+.merchant-sheet .plus { color: var(--pt-ready); }
+.merchant-sheet .minus { color: var(--pt-accent); }
+
+.pokerole-shop .rep-line { font-size: 0.8rem; padding: 0.2rem 0; color: var(--pt-ready); font-weight: bold; }
+.pokerole-shop .limit-badge {
+  position: absolute; top: 3px; left: 5px; font-size: 0.65rem; font-weight: bold;
+  background: var(--pt-border); border-radius: 8px; padding: 0 0.3rem;
+}
+.pokerole-shop .shop-item.is-trade { border-color: color-mix(in srgb, var(--pt-accent) 50%, transparent); }
+.pokerole-shop .item-price s { opacity: 0.55; margin-right: 0.2rem; font-weight: normal; }
+.pokerole-shop .basket-line.has-trade { grid-template-rows: auto auto; }
+.pokerole-shop .qty-fixed { text-align: center; }
+.pokerole-shop .trade-pick { grid-column: 1 / -1; display: flex; align-items: center; gap: 0.3rem; padding: 0.1rem 0 0.1rem 1.6rem; }
+.pokerole-shop .trade-pick img { width: 20px; height: 20px; border: none; }
+.pokerole-shop .trade-pick select { flex: 1; height: 1.6rem; }
+.pokerole-shop .deal { margin: 0.35rem 0 0; font-weight: bold; color: var(--pt-ready); font-size: 0.85rem; }
+.pokerole-shop .deal.worse { color: var(--pt-accent); }
+.pokerole-shop .deal.expired { color: var(--pt-muted); font-weight: normal; font-style: italic; }
+.pokerole-shop .basket-buttons button { flex: 1; }
+.pokerole-shop .basket-buttons button[data-action=clearBasket] { flex: 0 0 2.4rem; }
+.pokerole-shop .basket-buttons button.haggle:not(:disabled) { border-color: var(--pt-accent); }
+
+.pokerole-haggle-dialog .haggle-basket { margin: 0.3rem 0; padding-left: 1rem; }
+.pokerole-haggle-dialog .haggle-basket span { opacity: 0.7; margin-left: 0.3rem; }
+.pokerole-haggle-dialog blockquote { margin: 0.4rem 0; padding: 0.3rem 0.6rem; border-left: 3px solid #d33a3a; font-style: italic; }
+.pokerole-haggle-dialog .hint { font-size: 0.8rem; opacity: 0.75; }
+.pokerole-market-log .extras { margin: 0.2rem 0 0; font-size: 0.8rem; opacity: 0.8; }
+.merchant-sheet .settings-grid .span-2 { grid-column: 1 / -1; margin: 0; }
+
+.pokerole-shop .premier-bonus {
+  display: grid; grid-template-columns: 22px 1fr auto; gap: 0.3rem; align-items: center;
+  margin-top: 0.35rem; padding: 0.2rem 0.4rem; border-radius: 8px;
+  background: color-mix(in srgb, var(--pt-ready) 15%, transparent); border: 1px dashed var(--pt-ready);
+}
+.pokerole-shop .premier-bonus img { width: 20px; height: 20px; border: none; }
+.pokerole-shop .premier-bonus .free { font-weight: bold; color: var(--pt-ready); font-size: 0.8rem; text-transform: uppercase; }
+
+.pokerole-market .muted { color: var(--pt-muted); }
+.pokerole-market .badge { font-size: 0.68rem; padding: 0 0.4rem; border-radius: 8px; background: var(--pt-border); white-space: nowrap; }
+.pokerole-market .badge.special { background: #e0a800; color: #000; }
+.pokerole-market .badge.ready { background: var(--pt-ready); color: #fff; }
+.pokerole-market .badge.locked { background: var(--pt-accent); color: #fff; }
+.pokerole-market a.toggle { color: var(--pt-muted); }
+.pokerole-market a.toggle.active { color: var(--pt-ready); }
+
+.merchant-sheet .tab-count { margin-left: 0.2rem; padding: 0 0.35rem; border-radius: 8px; background: rgba(255,255,255,0.35); font-size: 0.7rem; }
+.merchant-sheet .stall-banner { margin: 0; padding: 0.3rem 0.6rem; border-radius: 8px; background: color-mix(in srgb, var(--pt-ready) 18%, transparent); font-size: 0.85rem; }
+.merchant-sheet .price-cell { display: flex; align-items: center; gap: 0.2rem; }
+.merchant-sheet .price-cell .cur-icon { width: 18px; height: 18px; border: none; }
+.merchant-sheet .price.changed { color: var(--pt-ready); }
+.merchant-sheet .row-details { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.merchant-sheet .row-details .cost-drop { grid-column: 1 / -1; }
+.merchant-sheet .offer-section header .reroll { margin-left: auto; font-size: 0.8rem; }
+.merchant-sheet .tier-row { grid-template-columns: 1fr 6rem 5.5rem 6rem 1.2rem; }
+.merchant-sheet .customer { grid-template-columns: 36px 1fr auto 3rem; }
+.merchant-sheet .c-debt { grid-column: 2 / -1; display: flex; align-items: center; gap: 0.35rem; font-size: 0.8rem; }
+.merchant-sheet .c-debt input { width: 5rem; height: 1.5rem; }
+.merchant-sheet .c-debt.overdue { color: var(--pt-accent); }
+.merchant-sheet .order-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.25rem; }
+.merchant-sheet .order-row {
+  display: grid; grid-template-columns: 28px 1fr auto auto 3rem; gap: 0.5rem; align-items: center;
+  padding: 0.3rem 0.45rem; border-radius: 8px; background: var(--pt-slot);
+}
+.merchant-sheet .order-row img { width: 26px; height: 26px; border: none; object-fit: contain; }
+.merchant-sheet .order-row .o-main { display: flex; flex-direction: column; min-width: 0; }
+.merchant-sheet .order-row .o-money { display: flex; align-items: center; gap: 0.2rem; font-weight: bold; }
+.merchant-sheet .order-row .o-money img { width: 16px; height: 16px; }
+.merchant-sheet .order-row.status-ready { border-left: 3px solid var(--pt-ready); }
+.merchant-sheet .order-row.status-done,
+.merchant-sheet .order-row.status-cancelled { opacity: 0.55; }
+.merchant-sheet .order-list .empty { padding: 1rem; text-align: center; font-style: italic; color: var(--pt-muted); }
+
+.pokerole-shop .event-banner { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.pokerole-shop .event-chip { padding: 0.15rem 0.6rem; border-radius: 12px; font-size: 0.8rem; font-weight: bold; }
+.pokerole-shop .event-chip.cheaper { background: color-mix(in srgb, var(--pt-ready) 25%, transparent); }
+.pokerole-shop .event-chip.pricier { background: color-mix(in srgb, var(--pt-accent) 25%, transparent); }
+.pokerole-shop .special-group { padding: 0.35rem; border-radius: 10px; background: color-mix(in srgb, #e0a800 12%, transparent); }
+.pokerole-shop .shop-item.is-special { border-color: #e0a800; }
+.pokerole-shop .item-price img { width: 16px; height: 16px; }
+.pokerole-shop .order-hint { margin: 0 0 0.35rem; }
+.pokerole-shop .line-total img { width: 14px; height: 14px; border: none; vertical-align: middle; }
+.pokerole-shop .basket-line.has-trade { grid-template-rows: auto auto; }
+.pokerole-shop .my-orders { display: flex; flex-direction: column; gap: 0.2rem; padding-bottom: 0.3rem; border-bottom: 1px solid var(--pt-border); }
+.pokerole-shop .my-order { display: grid; grid-template-columns: 22px 1fr auto; gap: 0.3rem; align-items: center; font-size: 0.82rem; }
+.pokerole-shop .my-order img { width: 20px; height: 20px; border: none; }
+.pokerole-shop .my-order button { width: auto; padding: 0 0.5rem; height: 1.6rem; font-size: 0.78rem; }
+.pokerole-shop .my-order button img { width: 14px; height: 14px; vertical-align: middle; }
+.pokerole-shop .my-order.ready .name { font-weight: bold; color: var(--pt-ready); }
+.pokerole-shop .credit-box { margin-top: 0.35rem; padding: 0.3rem 0.45rem; border-radius: 8px; border: 1px solid var(--pt-border); font-size: 0.82rem; display: flex; flex-direction: column; gap: 0.2rem; }
+.pokerole-shop .credit-box.overdue { border-color: var(--pt-accent); }
+.pokerole-shop .credit-line { display: flex; align-items: center; gap: 0.35rem; }
+.pokerole-shop .credit-line input { width: 5rem; height: 1.5rem; }
+.pokerole-shop .credit-toggle { display: flex; align-items: center; gap: 0.35rem; cursor: pointer; }
+.pokerole-shop .credit-box p { margin: 0; }
+
+.pokerole-market .lottery-panel { gap: 0.6rem; align-items: stretch; }
+.pokerole-market .lottery-number { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+.pokerole-market .lottery-number strong {
+  font-family: monospace; font-size: 1.8rem; letter-spacing: 0.3rem; padding: 0.1rem 0.6rem;
+  border-radius: 8px; background: var(--pt-slot); border: 2px solid var(--pt-accent);
+}
+.pokerole-market .lottery-number button { width: auto; margin-left: auto; padding: 0 0.8rem; }
+.pokerole-shop .lottery-panel button.draw { align-self: flex-start; width: auto; padding: 0 1.2rem; height: 2.2rem; font-weight: bold; }
+.pokerole-shop .lottery-result { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem; border-radius: 10px; background: var(--pt-slot); }
+.pokerole-shop .lottery-result.win { background: color-mix(in srgb, var(--pt-ready) 22%, transparent); font-weight: bold; }
+.pokerole-shop .lottery-result img { width: 32px; height: 32px; border: none; }
+.pokerole-market .prize-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.25rem; }
+.pokerole-market .prize-list li { display: flex; align-items: center; gap: 0.4rem; }
+.pokerole-market .prize-list img { width: 24px; height: 24px; border: none; }
+.pokerole-market .prize-list .digits { min-width: 5.5rem; font-weight: bold; }
+.merchant-monitor .prize-row { padding: 0.35rem 0.5rem; border-radius: 8px; background: var(--pt-panel); border: 1px dashed var(--pt-border); }
+.merchant-monitor .prize-row.hover { border-color: var(--pt-accent); }
+.merchant-monitor .prize-row .name { flex: 1; }
+.merchant-monitor .prize-row input { width: 4rem; }
+.pokerole-shop .id-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0.2rem; font-size: 0.82rem; }
+.pokerole-shop .id-list code { margin-left: 0.3rem; }
+
+.merchant-monitor .monitor-tabs { margin: 0; }
+.merchant-monitor .monitor-head button { flex: 0 0 auto; }
+.merchant-monitor .event-row { grid-template-columns: 4.5rem 1fr auto; }
+.merchant-monitor .ev-change { font-size: 1.2rem; font-weight: bold; text-align: center; }
+.merchant-monitor .ev-change.cheaper { color: var(--pt-ready); }
+.merchant-monitor .ev-change.pricier { color: var(--pt-accent); }
+.merchant-monitor .lottery-admin { display: flex; flex-direction: column; gap: 0.5rem; }
+.pokerole-event-form .chips { display: flex; flex-wrap: wrap; gap: 0.25rem 0.6rem; }
+.pokerole-event-form .chip { display: inline-flex; align-items: center; gap: 0.2rem; white-space: nowrap; }
+.pokerole-event-form fieldset { margin: 0.4rem 0; }
+.pokerole-event-form input[name=until] { width: 5rem; }
+
+.wallet-app .window-content { padding: 0.6rem; }
+.wallet-app .balances { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.25rem; }
+.wallet-app .balance-row { display: grid; grid-template-columns: 24px 1fr 6rem; gap: 0.4rem; align-items: center; padding: 0.2rem 0.4rem; border-radius: 8px; background: var(--pt-slot); }
+.wallet-app .balance-row img { width: 22px; height: 22px; border: none; }
+.wallet-app .balance-row strong { text-align: right; }
+.wallet-app h4 { margin: 0.6rem 0 0.2rem; border: none; }
+.wallet-app .wallet-list { list-style: none; margin: 0; padding: 0; font-size: 0.85rem; display: flex; flex-direction: column; gap: 0.2rem; }
+.wallet-app .wallet-list li { display: flex; align-items: center; gap: 0.3rem; flex-wrap: wrap; }
+.wallet-app .wallet-list img { width: 18px; height: 18px; border: none; }
+.wallet-app .minus { color: var(--pt-accent); }
+
+.currency-config .window-content { padding: 0.6rem; }
+.currency-config .currency-list { list-style: none; margin: 0.4rem 0; padding: 0; display: flex; flex-direction: column; gap: 0.25rem; }
+.currency-config .currency-row { display: grid; grid-template-columns: 30px 1fr auto; gap: 0.5rem; align-items: center; }
+.currency-config .currency-row img { width: 28px; height: 28px; border: 1px solid var(--pt-border); border-radius: 6px; cursor: pointer; }
+.currency-config .currency-row.fixed img { cursor: default; }
+
+.marketplace .window-content { padding: 0.6rem; }
+.marketplace .mp-content { display: flex; flex-direction: column; gap: 0.5rem; height: 100%; }
+.marketplace .mp-content .shop-tabs select { margin-left: auto; width: auto; }
+.marketplace .mp-scroll { flex: 1; overflow-y: auto; min-height: 0; }
+.marketplace .stall-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.35rem; }
+.marketplace .stall-card { display: grid; grid-template-columns: 48px 1fr auto; gap: 0.6rem; align-items: center; padding: 0.4rem 0.5rem; border-radius: 10px; background: var(--pt-panel); border: 1px solid var(--pt-border); }
+.marketplace .stall-card.is-closed { opacity: 0.55; }
+.marketplace .stall-card .s-img { width: 48px; height: 48px; border-radius: 8px; object-fit: cover; }
+.marketplace .stall-card .s-main { display: flex; flex-direction: column; min-width: 0; }
+.marketplace .stall-card .s-preview { display: flex; gap: 0.15rem; }
+.marketplace .stall-card .s-preview img { width: 20px; height: 20px; border: none; }
+.marketplace .stall-card button { width: auto; padding: 0 0.7rem; }
+.marketplace .my-stall { display: flex; flex-direction: column; gap: 0.35rem; }
+.marketplace .stall-head { display: flex; gap: 0.4rem; }
+.marketplace .stall-head .stall-name { flex: 1; font-weight: bold; }
+.marketplace .stall-head button { width: auto; padding: 0 0.7rem; }
+.marketplace .open-btn.is-open { color: var(--pt-ready); border-color: var(--pt-ready); }
+.marketplace h4 { margin: 0.5rem 0 0; border: none; }
+.marketplace .mp-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.2rem; }
+.marketplace .mp-list li { display: grid; grid-template-columns: 26px 1fr auto auto; gap: 0.4rem; align-items: center; padding: 0.15rem 0.35rem; border-radius: 6px; background: var(--pt-slot); }
+.marketplace .mp-list img { width: 24px; height: 24px; border: none; object-fit: contain; }
+.marketplace .mp-list .price-in { display: flex; align-items: center; gap: 0.2rem; }
+.marketplace .mp-list .price-in img { width: 16px; height: 16px; }
+.marketplace .mp-list .price-in input { width: 5.5rem; height: 1.6rem; }
+.marketplace .mp-list button { width: auto; padding: 0 0.6rem; height: 1.7rem; }
+.marketplace .no-stall { padding: 1rem; display: flex; flex-direction: column; gap: 0.6rem; align-items: flex-start; }
+.marketplace .no-stall button { width: auto; padding: 0 1rem; }
+.marketplace .empty { font-style: italic; color: var(--pt-muted); }
+.marketplace .pocket-heading {
+  margin: 0.3rem 0 0.2rem; border: none; border-bottom: 1px solid var(--pt-border);
+  font-size: 0.75rem; font-weight: bold; text-transform: uppercase; color: var(--pt-muted);
+}
+
+.pokerole.actor.sheet .inventory-header .pokerole-market-currency { margin-left: 0.4rem; }
+.pokerole.actor.sheet .inventory-header .pokerole-market-currency img { object-fit: contain; }

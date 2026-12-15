@@ -1,0 +1,63 @@
+<section class="tab pbadge-tab {{tab.cssClass}}" data-tab="{{tab.id}}" data-group="{{tab.group}}">
+  <div class="pbadge-toolbar">
+    <span class="pbadge-total"><i class="fa-solid fa-medal"></i> {{localize "PBADGE.Total" count=pbadge.total}}</span>
+    {{#if pbadge.hiddenRegions.length}}
+    <span class="pbadge-show">
+      <select class="pbadge-region-select always-interactive">
+        {{#each pbadge.hiddenRegions}}<option value="{{id}}">{{name}}</option>{{/each}}
+      </select>
+      <button type="button" class="always-interactive" data-pbadge-action="pbadgeShowRegion" data-tooltip="{{localize "PBADGE.ShowRegionHint"}}">
+        <i class="fa-solid fa-plus"></i> {{localize "PBADGE.ShowRegion"}}
+      </button>
+    </span>
+    {{/if}}
+    {{#if pbadge.isGM}}
+    <a class="pbadge-config-link always-interactive" data-pbadge-action="pbadgeConfig" data-tooltip="{{localize "PBADGE.Config.Title"}}"><i class="fa-solid fa-gear"></i></a>
+    {{/if}}
+  </div>
+
+  {{#if pbadge.empty}}
+  <p class="pbadge-empty">{{localize "PBADGE.Empty"}}</p>
+  {{/if}}
+
+  <div class="pbadge-cases">
+    {{#each pbadge.cases}}
+    <fieldset class="pbadge-case {{#if complete}}complete{{/if}} {{#if orphan}}orphan{{/if}}" data-region="{{id}}">
+      <legend>
+        {{name}}
+        <span class="pbadge-count">{{count}}{{#unless orphan}} / {{max}}{{/unless}}</span>
+        {{#if complete}}<i class="fa-solid fa-crown" data-tooltip="{{localize "PBADGE.Complete"}}"></i>{{/if}}
+      </legend>
+      <div class="pbadge-grid">
+        {{#each slots}}
+        {{#if empty}}
+        <div class="pbadge-slot empty" data-slot="{{number}}">
+          {{#if @root.pbadge.editable}}
+          <a class="pbadge-add always-interactive" data-pbadge-action="pbadgeCreate" data-slot="{{number}}" data-tooltip="{{localize "PBADGE.Add"}}">
+            <span>{{number}}</span><i class="fa-solid fa-plus"></i>
+          </a>
+          {{else}}
+          <span>{{number}}</span>
+          {{/if}}
+        </div>
+        {{else}}
+        <div class="pbadge-slot filled" data-slot="{{number}}" data-badge-id="{{id}}" {{#if color}}style="--pbadge-color: {{color}}"{{/if}}>
+          <a class="pbadge-badge always-interactive" data-pbadge-action="pbadgeOpen" data-tooltip="{{tooltip}}">
+            <img src="{{img}}" alt="{{name}}">
+          </a>
+          <span class="pbadge-name">{{name}}</span>
+          {{#if @root.pbadge.editable}}
+          <span class="pbadge-controls">
+            <a class="always-interactive" data-pbadge-action="pbadgeEdit" data-tooltip="{{localize "PBADGE.Edit"}}"><i class="fa-solid fa-pen"></i></a>
+            <a class="always-interactive" data-pbadge-action="pbadgeDelete" data-tooltip="{{localize "PBADGE.Delete"}}"><i class="fa-solid fa-trash"></i></a>
+          </span>
+          {{/if}}
+        </div>
+        {{/if}}
+        {{/each}}
+      </div>
+    </fieldset>
+    {{/each}}
+  </div>
+  {{#if pbadge.editable}}<p class="pbadge-hint">{{localize "PBADGE.DropHint"}}</p>{{/if}}
+</section>

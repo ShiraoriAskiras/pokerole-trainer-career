@@ -1,0 +1,348 @@
+.pokerole-market.pokerole-shop,
+.pokerole-market.merchant-sheet {
+  --mk-blue: #2c6bb8;
+  --mk-blue-deep: #1d4f8f;
+  --mk-awning-light: #f3f6fb;
+  --mk-gold: #e8b62c;
+  --mk-gold-ink: #4a3800;
+  --mk-green: #2f9e5b;
+  --mk-red: #cf4040;
+  --mk-ink: #1d2330;
+  --mk-surface: rgba(255, 255, 255, 0.62);
+  --mk-surface-2: rgba(255, 255, 255, 0.85);
+  --mk-line: rgba(29, 35, 48, 0.16);
+  --mk-soft: rgba(29, 35, 48, 0.6);
+  --mk-hover: rgba(44, 107, 184, 0.09);
+  --pt-accent: var(--mk-blue);
+  --pt-ready: var(--mk-green);
+  --pt-border: var(--mk-line);
+  --pt-muted: var(--mk-soft);
+}
+.theme-dark .pokerole-market.pokerole-shop,
+.theme-dark .pokerole-market.merchant-sheet,
+.pokerole-market.pokerole-shop.theme-dark,
+.pokerole-market.merchant-sheet.theme-dark {
+  --mk-blue: #4a8ad8;
+  --mk-surface: rgba(255, 255, 255, 0.045);
+  --mk-surface-2: rgba(255, 255, 255, 0.08);
+  --mk-line: rgba(255, 255, 255, 0.13);
+  --mk-soft: rgba(239, 230, 216, 0.62);
+  --mk-hover: rgba(74, 138, 216, 0.12);
+}
+
+.pokerole-shop .window-content,
+.merchant-sheet .window-content { padding: 0; }
+
+.pokerole-market .shop-awning {
+  position: relative; height: 20px; flex: 0 0 auto;
+  background: repeating-linear-gradient(90deg, var(--mk-blue) 0 26px, var(--mk-awning-light) 26px 52px);
+  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.12);
+}
+.pokerole-market .shop-awning::after {
+
+  content: ""; position: absolute; left: 0; right: 0; bottom: -9px; height: 10px;
+  background:
+    radial-gradient(circle at 13px 0, var(--mk-blue) 12px, transparent 12.5px) 0 0 / 52px 10px repeat-x,
+    radial-gradient(circle at 39px 0, var(--mk-awning-light) 12px, transparent 12.5px) 0 0 / 52px 10px repeat-x;
+  filter: drop-shadow(0 2px 1px rgba(0, 0, 0, 0.18));
+}
+
+.pokerole-shop .shop-content { gap: 0.7rem; padding: 0 0.7rem 0.7rem; }
+
+.pokerole-shop .shop-head {
+  display: grid; grid-template-columns: 84px 1fr; grid-template-rows: auto auto auto;
+  column-gap: 0.9rem; row-gap: 0.2rem; margin: 0 -0.7rem; padding: 0 0.9rem 0.2rem;
+}
+.pokerole-shop .shop-head .shop-awning { grid-column: 1 / -1; margin: 0 -0.9rem 0.35rem; }
+.pokerole-shop .shop-head .merchant-img {
+  grid-row: 2 / span 2; align-self: start;
+  width: 84px; height: 84px; margin-top: -2px; border-radius: 50%;
+  border: 3px solid var(--mk-surface-2); outline: 2px solid var(--mk-blue);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25); position: relative; z-index: 1;
+}
+.pokerole-shop .shop-sign { display: flex; align-items: baseline; gap: 0.7rem; min-width: 0; padding-top: 0.25rem; }
+.pokerole-shop .sign-name {
+  margin: 0; border: none; font-family: "Modesto Condensed", var(--font-h1, serif);
+  font-size: 1.9rem; line-height: 1; letter-spacing: 0.01em;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.pokerole-shop .sign-loc { font-size: 0.82rem; color: var(--mk-soft); white-space: nowrap; }
+.pokerole-shop .sign-loc i { color: var(--mk-blue); }
+.pokerole-shop .bubble {
+  align-self: start; padding: 0.4rem 0.75rem; border-radius: 4px 14px 14px 14px;
+  background: var(--mk-surface-2); border: 1px solid var(--mk-line); font-style: italic; line-height: 1.35;
+}
+.pokerole-shop .bubble::before { display: none; }
+
+.pokerole-shop .shop-closed { flex-direction: column; gap: 0.4rem; font-size: 1.2rem; }
+.pokerole-shop .shop-closed i { font-size: 2.4rem; color: var(--mk-blue); opacity: 0.7; }
+
+.pokerole-shop .event-chip { border-radius: 4px; border-left: 4px solid; padding: 0.2rem 0.6rem; font-weight: 600; }
+.pokerole-shop .event-chip.cheaper { border-color: var(--mk-green); background: color-mix(in srgb, var(--mk-green) 14%, transparent); }
+.pokerole-shop .event-chip.pricier { border-color: var(--mk-red); background: color-mix(in srgb, var(--mk-red) 14%, transparent); }
+
+.pokerole-shop .shop-main { grid-template-columns: 1fr 300px; gap: 0.7rem; }
+.pokerole-shop .shop-browse { background: transparent; border: none; padding: 0; }
+
+.pokerole-shop .shop-tabs {
+  gap: 0; margin-bottom: 0.6rem; padding: 3px; border-radius: 8px;
+  background: var(--mk-surface); border: 1px solid var(--mk-line);
+}
+.pokerole-shop .shop-tabs a {
+  padding: 0.3rem 0.85rem; border-radius: 6px; background: transparent; font-weight: 600; color: var(--mk-soft);
+}
+.pokerole-shop .shop-tabs a:hover { color: inherit; background: var(--mk-hover); }
+.pokerole-shop .shop-tabs a.active { background: var(--mk-blue); color: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25); }
+.pokerole-shop .shop-search { height: 1.8rem; max-width: 200px; border-radius: 6px; }
+
+.pokerole-shop .shop-scroll { gap: 0.9rem; padding-right: 0.2rem; }
+.pokerole-shop .pocket-heading,
+.merchant-sheet .pocket-heading {
+  display: flex; align-items: center; gap: 0.4rem; margin: 0 0 0.45rem; padding: 0;
+  border: none; text-transform: none; letter-spacing: 0;
+  font-size: 0.95rem; font-weight: 700; color: inherit;
+}
+.pokerole-shop .pocket-heading::after,
+.merchant-sheet .pocket-heading::after { content: ""; flex: 1; height: 1px; background: var(--mk-line); }
+
+.pokerole-shop .shop-grid { grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 0.55rem; }
+.pokerole-shop .shop-item {
+  gap: 0.25rem; padding: 0.7rem 0.35rem 0.5rem; border-radius: 8px 8px 3px 3px;
+  background: var(--mk-surface); border: 1px solid var(--mk-line);
+  border-bottom: 4px solid color-mix(in srgb, var(--mk-blue) 55%, var(--mk-line));
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.pokerole-shop .shop-item:hover {
+  border-color: var(--mk-line); border-bottom-color: var(--mk-blue);
+  transform: translateY(-2px); box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
+}
+.pokerole-shop .shop-item:active { transform: translateY(0); box-shadow: none; }
+.pokerole-shop .shop-item > img { width: 44px; height: 44px; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.2)); }
+.pokerole-shop .shop-item .item-name { font-size: 0.8rem; font-weight: 600; }
+.pokerole-shop .shop-item .item-price {
+  position: relative; margin-top: 0.1rem; padding: 0.05rem 0.5rem 0.05rem 0.85rem;
+  background: var(--mk-gold); color: var(--mk-gold-ink); font-weight: 700; font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+  clip-path: polygon(7px 0, 100% 0, 100% 100%, 7px 100%, 0 50%);
+}
+.pokerole-shop .shop-item .item-price::before {
+
+  content: ""; position: absolute; left: 6px; top: 50%; width: 4px; height: 4px; margin-top: -2px;
+  border-radius: 50%; background: var(--mk-surface-2);
+}
+.pokerole-shop .shop-item .item-price img { width: 15px; height: 15px; }
+.pokerole-shop .shop-item .item-price s { opacity: 0.6; }
+.pokerole-shop .shop-item .item-price.cost { background: var(--mk-surface-2); color: inherit; border: 1px solid var(--mk-line); }
+.pokerole-shop .stock-badge {
+  top: 4px; right: 5px; padding: 0 0.35rem; border-radius: 4px;
+  background: transparent; color: var(--mk-soft); font-size: 0.72rem; font-variant-numeric: tabular-nums;
+}
+.pokerole-shop .stock-badge::before { content: "×"; opacity: 0.7; }
+.pokerole-shop .limit-badge { top: 4px; left: 5px; border-radius: 4px; background: var(--mk-surface-2); color: var(--mk-soft); }
+.pokerole-shop .shop-item.sold-out { opacity: 1; filter: grayscale(1); }
+.pokerole-shop .shop-item.sold-out > img,
+.pokerole-shop .shop-item.sold-out .item-name,
+.pokerole-shop .shop-item.sold-out .item-price { opacity: 0.4; }
+.pokerole-shop .shop-item.sold-out .stock-badge { color: var(--mk-red); font-weight: 700; }
+.pokerole-shop .shop-item.sold-out:hover { transform: none; box-shadow: none; }
+.pokerole-shop .shop-item.is-trade { border-bottom-color: color-mix(in srgb, var(--mk-red) 60%, var(--mk-line)); }
+
+.pokerole-shop .special-group {
+  padding: 0.55rem; border-radius: 8px; border: 1px dashed var(--mk-gold);
+  background: color-mix(in srgb, var(--mk-gold) 9%, transparent);
+}
+.pokerole-shop .special-group .pocket-heading i { color: var(--mk-gold); }
+.pokerole-shop .shop-item.is-special { border-bottom-color: var(--mk-gold); }
+
+.pokerole-shop .shop-basket {
+  position: relative; padding: 0.7rem 0.75rem 0.75rem; border-radius: 3px;
+  background: var(--mk-surface-2); border: 1px solid var(--mk-line);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+  font-variant-numeric: tabular-nums;
+}
+.pokerole-shop .buyer { padding-bottom: 0.55rem; border-bottom: 1px dashed var(--mk-line); }
+.pokerole-shop .wallet { padding: 0.1rem 0.45rem; border-radius: 4px; background: color-mix(in srgb, var(--mk-gold) 25%, transparent); }
+.pokerole-shop .rep-line { color: var(--mk-green); }
+.pokerole-shop .shop-basket h4 {
+  display: flex; align-items: center; gap: 0.4rem; margin: 0.5rem 0 0.3rem;
+  font-size: 1rem;
+}
+.pokerole-shop .shop-basket h4 i { color: var(--mk-blue); }
+.pokerole-shop .basket-lines { gap: 0; }
+.pokerole-shop .basket-group {
+  margin: 0.45rem 0 0.1rem; text-transform: none; font-size: 0.78rem; font-weight: 700; color: var(--mk-soft);
+}
+.pokerole-shop .basket-line {
+  grid-template-columns: 22px 1fr 3rem 4.2rem 1rem;
+  padding: 0.25rem 0.1rem; border-radius: 0; background: transparent;
+  border-bottom: 1px dotted var(--mk-line);
+}
+.pokerole-shop .basket-line input.qty { height: 1.55rem; border-radius: 4px; }
+.pokerole-shop .basket-line a { opacity: 0.5; }
+.pokerole-shop .basket-line a:hover { opacity: 1; color: var(--mk-red); }
+.pokerole-shop .line-total { font-size: 0.9rem; }
+.pokerole-shop .plus { color: var(--mk-green); }
+.pokerole-shop .minus { color: var(--mk-red); }
+.pokerole-shop .basket-lines .empty { margin: 1.5rem auto; text-align: center; }
+
+.pokerole-shop .premier-bonus { border-radius: 4px; }
+.pokerole-shop .totals {
+  margin-top: 0.55rem; padding-top: 0.5rem; border-top: 3px double var(--mk-line); row-gap: 0.25rem;
+}
+.pokerole-shop .totals dt:first-of-type,
+.pokerole-shop .totals dd:first-of-type { font-size: 1.15rem; font-weight: 700; }
+.pokerole-shop .totals dt:not(:first-of-type) { color: var(--mk-soft); }
+.pokerole-shop .basket-buttons { margin-top: 0.6rem; }
+.pokerole-shop .basket-buttons button { height: 2.2rem; border-radius: 6px; }
+.pokerole-shop .basket-buttons button.checkout:not(:disabled) {
+  background: var(--mk-green); border-color: var(--mk-green); color: #fff; font-weight: 700;
+  box-shadow: 0 2px 0 color-mix(in srgb, var(--mk-green) 60%, black);
+}
+.pokerole-shop .basket-buttons button.checkout:not(:disabled):hover { filter: brightness(1.08); }
+.pokerole-shop .basket-buttons button.haggle:not(:disabled) { border-color: var(--mk-blue); color: var(--mk-blue); }
+.pokerole-shop .hint { opacity: 0.85; }
+
+.merchant-sheet .merchant-editor { padding: 0; gap: 0; }
+.merchant-sheet .merchant-editor > .shop-awning { margin-bottom: 0.2rem; }
+.merchant-sheet .merchant-head { padding: 0.7rem 0.8rem 0.6rem; gap: 0.8rem; }
+.merchant-sheet .merchant-img {
+  width: 68px; height: 68px; border-radius: 50%;
+  border: 3px solid var(--mk-surface-2); outline: 2px solid var(--mk-blue);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.22);
+}
+.merchant-sheet .merchant-name {
+  height: 2.3rem; padding: 0 0.3rem; border-color: transparent !important; background: transparent !important;
+  font-family: "Modesto Condensed", var(--font-h1, serif); font-size: 1.85rem; font-weight: normal;
+}
+.merchant-sheet .merchant-name:hover,
+.merchant-sheet .merchant-name:focus { border-color: var(--mk-line) !important; background: var(--mk-surface) !important; }
+.merchant-sheet .open-toggle { border-radius: 6px; border-width: 1px; padding: 0.4rem 0.8rem; background: var(--mk-surface); }
+.merchant-sheet .open-toggle.is-open {
+  border-color: var(--mk-green); color: #fff; background: var(--mk-green);
+  box-shadow: 0 2px 0 color-mix(in srgb, var(--mk-green) 60%, black);
+}
+
+.merchant-sheet .sheet-tabs {
+  gap: 0.15rem; margin: 0; padding: 0 0.8rem; border-bottom: 1px solid var(--mk-line);
+}
+.merchant-sheet .sheet-tabs a {
+  position: relative; padding: 0.45rem 0.75rem 0.5rem; border-radius: 0; background: transparent;
+  font-weight: 600; color: var(--mk-soft);
+}
+.merchant-sheet .sheet-tabs a:hover { color: inherit; }
+.merchant-sheet .sheet-tabs a.active { background: transparent; color: inherit; }
+.merchant-sheet .sheet-tabs a.active::after {
+  content: ""; position: absolute; left: 0.4rem; right: 0.4rem; bottom: -1px; height: 3px;
+  border-radius: 3px 3px 0 0; background: var(--mk-blue);
+}
+.merchant-sheet .sheet-tabs a.active i { color: var(--mk-blue); }
+.merchant-sheet .tab-count { background: var(--mk-surface-2); color: var(--mk-soft); border-radius: 4px; }
+.merchant-sheet .stall-banner { margin: 0.5rem 0.8rem 0; }
+.merchant-sheet .tab-body { padding: 0.7rem 0.8rem 0.8rem; gap: 1rem; }
+
+.merchant-sheet .offer-section header { margin-bottom: 0.35rem; }
+.merchant-sheet .offer-section h3 { display: flex; align-items: center; gap: 0.4rem; font-size: 1.1rem; }
+.merchant-sheet .offer-section h3 i { color: var(--mk-blue); }
+.merchant-sheet .offer-section header .reroll {
+  padding: 0.15rem 0.55rem; border-radius: 4px; border: 1px solid var(--mk-line); background: var(--mk-surface);
+}
+.merchant-sheet .offer-section header .reroll:hover { border-color: var(--mk-gold); }
+
+.merchant-sheet .offer-header {
+  position: sticky; top: -0.7rem; z-index: 2; padding: 0.3rem 0.45rem;
+  background: var(--mk-surface-2); backdrop-filter: blur(6px);
+  border: none; border-bottom: 2px solid var(--mk-line); border-radius: 0;
+  font-weight: 600; color: var(--mk-soft);
+}
+.merchant-sheet .offer-header > span:nth-child(n+4) { text-align: center; }
+.merchant-sheet .offer-list { gap: 0; }
+.merchant-sheet .offer-row {
+  padding: 0.25rem 0.45rem; border-radius: 0; background: transparent;
+  border-bottom: 1px solid var(--mk-line);
+}
+.merchant-sheet .offer-row:nth-child(odd) { background: transparent; }
+.merchant-sheet .offer-row:hover { background: var(--mk-hover); }
+.merchant-sheet .offer-row.is-expanded {
+  outline: none; background: var(--mk-surface);
+  box-shadow: inset 3px 0 0 var(--mk-blue);
+}
+.merchant-sheet .offer-row.is-hidden .row-main { opacity: 0.45; }
+.merchant-sheet .row-main img { width: 28px; height: 28px; }
+.merchant-sheet .name-cell .name { font-weight: 600; }
+.merchant-sheet .badges { margin-top: 1px; }
+.merchant-sheet .badge,
+.pokerole-market .badge {
+  border-radius: 4px; padding: 0 0.35rem; background: var(--mk-surface-2); color: var(--mk-soft);
+  border: 1px solid var(--mk-line); font-weight: 600;
+}
+.pokerole-market .badge.locked { background: var(--mk-red); border-color: var(--mk-red); color: #fff; }
+.pokerole-market .badge.special { background: var(--mk-gold); border-color: var(--mk-gold); color: var(--mk-gold-ink); }
+.merchant-sheet .row-main input {
+  height: 1.65rem; border-radius: 4px; font-variant-numeric: tabular-nums;
+}
+.merchant-sheet .price {
+  justify-self: center; padding: 0 0.45rem; font-variant-numeric: tabular-nums;
+}
+.merchant-sheet .price:not(.muted):not(.no-price) {
+  background: var(--mk-gold); color: var(--mk-gold-ink); border-radius: 3px;
+  clip-path: polygon(5px 0, 100% 0, 100% 100%, 5px 100%, 0 50%); padding-left: 0.6rem;
+}
+.merchant-sheet .price.changed:not(.muted):not(.no-price) { background: var(--mk-green); color: #fff; }
+.merchant-sheet .price.muted { font-variant-numeric: tabular-nums; }
+.merchant-sheet .row-controls a { opacity: 0.55; }
+.merchant-sheet .row-controls a:hover { opacity: 1; }
+.merchant-sheet .row-controls a.active { opacity: 1; color: var(--mk-blue); }
+.merchant-sheet .row-controls a[data-action=deleteOffer]:hover { color: var(--mk-red); }
+.merchant-sheet .expand { opacity: 0.7; }
+.merchant-sheet .row-details { padding: 0.55rem 0.2rem 0.45rem 2.8rem; gap: 0.5rem 0.9rem; }
+.merchant-sheet .row-details label { font-size: 0.8rem; color: var(--mk-soft); }
+.merchant-sheet .row-details select { height: 1.65rem; }
+.merchant-sheet .cost-drop { border-radius: 6px; padding: 0.3rem 0.6rem; background: var(--mk-surface-2); }
+.merchant-sheet .offer-list .empty { padding: 1.6rem 1rem; border-bottom: 1px dashed var(--mk-line); }
+.merchant-sheet .offer-list .empty i { display: block; margin-bottom: 0.3rem; font-size: 1.6rem; color: var(--mk-blue); opacity: 0.6; }
+.merchant-sheet .pocket-heading { margin-top: 0.75rem; }
+.merchant-sheet .pocket-heading .count { order: 2; border-radius: 4px; background: var(--mk-surface-2); color: var(--mk-soft); }
+.merchant-sheet .pocket-heading::after { order: 3; }
+.merchant-sheet .merchant-editor.drag-over { outline: 2px dashed var(--mk-blue); }
+
+.merchant-sheet fieldset.merchant-settings,
+.merchant-sheet fieldset.rep-settings {
+  border: 1px solid var(--mk-line); border-radius: 8px; padding: 0.6rem 0.8rem 0.8rem; background: var(--mk-surface);
+}
+.merchant-sheet fieldset legend { font-weight: 700; padding: 0 0.35rem; }
+.merchant-sheet .settings-grid { gap: 0.45rem 1.4rem; }
+.merchant-sheet .settings-grid label.check i { color: var(--mk-blue); width: 1.1em; text-align: center; }
+.merchant-sheet .customer,
+.merchant-sheet .order-row,
+.merchant-sheet .history-entry {
+  background: var(--mk-surface); border: 1px solid var(--mk-line); border-radius: 6px;
+}
+.merchant-sheet .customer img { border: 2px solid var(--mk-surface-2); outline: 1px solid var(--mk-line); }
+.merchant-sheet .c-total {
+  color: var(--mk-blue); font-variant-numeric: tabular-nums;
+}
+.merchant-sheet .history-entry .h-net { font-variant-numeric: tabular-nums; }
+.merchant-sheet .customers h3,
+.merchant-sheet .customers h3 i { display: flex; align-items: center; gap: 0.4rem; }
+.merchant-sheet .customers h3 i { color: var(--mk-blue); }
+
+.pokerole-market.pokerole-shop.black-market,
+.pokerole-market.merchant-sheet.black-market {
+  --mk-blue: #8b5cf6;
+  --mk-awning-light: #1b1428;
+  --mk-gold: #c9b8ff;
+  --mk-gold-ink: #24163f;
+  --mk-surface: rgba(139, 92, 246, 0.08);
+  --mk-surface-2: rgba(30, 20, 48, 0.85);
+  --mk-line: rgba(139, 92, 246, 0.3);
+  --mk-soft: rgba(220, 210, 255, 0.62);
+  --mk-hover: rgba(139, 92, 246, 0.14);
+}
+.pokerole-shop.black-market .sign-name { font-family: inherit; font-weight: 700; letter-spacing: 0.04em; }
+.pokerole-shop.black-market .shop-basket { color: #e9e4ff; }
+.merchant-sheet.black-market .window-content { background: radial-gradient(circle at top, #2a1d45, #0f0a1a 70%); color: #e9e4ff; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pokerole-shop .shop-item { transition: none; }
+  .pokerole-shop .shop-item:hover { transform: none; }
+}

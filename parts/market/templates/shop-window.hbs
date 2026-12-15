@@ -1,0 +1,269 @@
+<div class="shop-content">
+  <header class="shop-head">
+    <div class="shop-awning" aria-hidden="true"></div>
+    <img class="merchant-img" src="{{merchant.img}}" alt="">
+    <div class="shop-sign">
+      <h2 class="sign-name">{{merchant.name}}</h2>
+      {{#if sys.location}}<span class="sign-loc"><i class="fas fa-location-dot"></i> {{sys.location}}</span>{{/if}}
+    </div>
+    <div class="bubble">{{greeting}}</div>
+  </header>
+
+  {{#if closed}}
+  <div class="shop-closed"><i class="fas fa-door-closed"></i> {{localize "POKEROLE_MARKET.Shop.Closed"}}</div>
+  {{else}}
+  {{#if events.length}}
+  <div class="event-banner">
+    {{#each events}}
+    <span class="event-chip {{#if cheaper}}cheaper{{else}}pricier{{/if}}">
+      <i class="fas fa-bullhorn"></i> {{name}} · {{#if cheaper}}{{change}}{{else}}+{{change}}{{/if}} %{{#if until}} <span class="muted">· {{localize "POKEROLE_MARKET.Events.Until" at=until}}</span>{{/if}}
+    </span>
+    {{/each}}
+  </div>
+  {{/if}}
+
+  <div class="shop-main">
+    <section class="shop-browse">
+      <nav class="shop-tabs">
+        {{#each tabs}}
+        <a data-action="shopTab" data-tab="{{id}}" class="{{#if active}}active{{/if}}"><i class="fas {{icon}}"></i> {{label}}</a>
+        {{/each}}
+        {{#unless lottery}}<input class="shop-search" type="search" placeholder="{{localize "POKEROLE_MARKET.Window.Search"}}">{{/unless}}
+      </nav>
+
+      {{#if lottery}}
+      <div class="shop-scroll lottery-panel">
+        <div class="lottery-number">
+          <span class="label">{{localize "POKEROLE_MARKET.Lottery.Number"}}</span>
+          <strong>{{#if lottery.number}}{{lottery.number}}{{else}}?????{{/if}}</strong>
+        </div>
+        <p class="hint">{{localize "POKEROLE_MARKET.Lottery.Explain"}}</p>
+        {{#if lottery.claim}}
+        <div class="lottery-result {{#if lottery.claim.prize}}win{{/if}}">
+          {{#if lottery.claim.prize}}
+          <img src="{{lottery.claim.prize.img}}" alt="">
+          <span>{{localize "POKEROLE_MARKET.Lottery.Won" digits=lottery.claim.digits pokemon=lottery.claim.pokemon prize=lottery.claim.prize.name}}</span>
+          {{else}}
+          <span>{{localize "POKEROLE_MARKET.Lottery.NoWin"}}</span>
+          {{/if}}
+        </div>
+        <p class="muted">{{localize "POKEROLE_MARKET.Lottery.NextDraw"}}</p>
+        {{else}}
+        <button type="button" class="draw" data-action="drawLottery" {{#unless lottery.canDraw}}disabled{{/unless}}>
+          {{#if lottery.pending}}<i class="fas fa-spinner fa-spin"></i>{{else}}<i class="fas fa-ticket"></i>{{/if}} {{localize "POKEROLE_MARKET.Lottery.Draw"}}
+        </button>
+        {{/if}}
+        {{#if lottery.prizes.length}}
+        <h5 class="pocket-heading">{{localize "POKEROLE_MARKET.Lottery.Prizes"}}</h5>
+        <ul class="prize-list">
+          {{#each lottery.prizes}}
+          <li><span class="digits">{{localize "POKEROLE_MARKET.Lottery.Digits" n=digits}}</span><img src="{{img}}" alt=""> {{qty}}× {{name}}</li>
+          {{/each}}
+        </ul>
+        {{/if}}
+        {{#if lottery.ids.length}}
+        <h5 class="pocket-heading">{{localize "POKEROLE_MARKET.Lottery.YourIds"}}</h5>
+        <ul class="id-list">{{#each lottery.ids}}<li><span>{{name}}</span> <code>{{idNo}}</code></li>{{/each}}</ul>
+        {{/if}}
+      </div>
+      {{else}}
+      {{#if orderHint}}<p class="hint order-hint"><i class="fas fa-truck"></i> {{orderHint}}</p>{{/if}}
+      <div class="shop-scroll">
+        {{#each groups}}
+        <section class="shop-group {{#if special}}special-group{{/if}}">
+          {{#if label}}<h5 class="pocket-heading">{{#if special}}<i class="fas fa-star"></i> {{/if}}{{label}}</h5>{{/if}}
+          <ul class="shop-grid">
+            {{#each rows}}
+            <li class="shop-item {{#if soldOut}}sold-out{{/if}} {{#if isTrade}}is-trade{{/if}} {{#if special}}is-special{{/if}}" data-key="{{key}}" data-search="{{search}}"
+                {{#unless soldOut}}data-action="{{@root.addAction}}"{{/unless}} data-tooltip="{{description}}">
+              <span class="stock-badge">{{badge}}</span>
+              {{#if limit}}<span class="limit-badge" data-tooltip="{{localize "POKEROLE_MARKET.Shop.LimitTooltip" n=limit}}"><i class="fas fa-hand"></i>{{limit}}</span>{{/if}}
+              {{#if delay}}<span class="limit-badge" data-tooltip="{{localize "POKEROLE_MARKET.Orders.DelayTooltip" n=delay}}"><i class="fas fa-truck"></i>+{{delay}}</span>{{/if}}
+              <img src="{{img}}" alt="">
+              <span class="item-name">{{name}}</span>
+              {{#if isTrade}}
+              <span class="item-price cost"><i class="fas fa-right-left"></i><img src="{{cost.img}}" alt=""></span>
+              {{else if cost}}
+              <span class="item-price cost"><img src="{{cost.img}}" alt="">{{cost.qty}}×</span>
+              {{else}}
+              <span class="item-price">{{#if oldPrice}}<s>{{oldPrice}}</s>{{/if}}<img src="{{#if currency}}{{currency.icon}}{{else}}{{@root.moneyIcon}}{{/if}}" alt="" {{#if currency}}data-tooltip="{{currency.name}}"{{/if}}>{{price}}</span>
+              {{/if}}
+            </li>
+            {{/each}}
+          </ul>
+        </section>
+        {{else}}
+        <p class="empty">{{@root.emptyText}}</p>
+        {{/each}}
+      </div>
+      <p class="hint">{{localize "POKEROLE_MARKET.Shop.ClickHint"}}</p>
+      {{/if}}
+    </section>
+
+    <aside class="shop-basket">
+      <div class="buyer">
+        {{#if buyer}}
+          {{#if multipleBuyers}}
+          <select class="buyer-select">
+            {{#each buyerOptions}}<option value="{{uuid}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}
+          </select>
+          {{else}}
+          <strong>{{buyer.name}}</strong>
+          {{/if}}
+          <span class="wallet"><img src="{{moneyIcon}}" alt="">{{wallet}}</span>
+        {{else}}
+          <span class="warn">{{localize "POKEROLE_MARKET.Notice.NoActor"}}</span>
+        {{/if}}
+      </div>
+      {{#if rep.tier}}
+      <div class="rep-line" data-tooltip="{{#if rep.next}}{{localize "POKEROLE_MARKET.Reputation.ToNext" n=rep.toNext name=rep.next.name}}{{/if}}">
+        <i class="fas fa-handshake"></i> {{rep.tier.name}}{{#if rep.discount}} · −{{rep.discount}} %{{/if}}
+      </div>
+      {{/if}}
+
+      {{#if myOrders.length}}
+      <div class="my-orders">
+        <div class="basket-group">{{localize "POKEROLE_MARKET.Orders.Yours"}}</div>
+        {{#each myOrders}}
+        <div class="my-order {{#if ready}}ready{{/if}}" data-order-id="{{id}}">
+          <img src="{{img}}" alt=""><span class="name">{{qty}}× {{name}}</span>
+          {{#if ready}}
+          <button type="button" data-action="pickupOrder">{{#if rest}}{{localize "POKEROLE_MARKET.Orders.PickupPay" n=rest}} <img src="{{currencyInfo.icon}}" alt="">{{else}}{{localize "POKEROLE_MARKET.Orders.Pickup"}}{{/if}}</button>
+          {{else}}
+          <span class="muted">{{localize "POKEROLE_MARKET.Orders.Expected" at=due}}</span>
+          {{/if}}
+        </div>
+        {{/each}}
+      </div>
+      {{/if}}
+
+      <h4><i class="fas fa-basket-shopping"></i> {{localize "POKEROLE_MARKET.Shop.Basket"}}</h4>
+      <div class="basket-lines">
+        {{#if buyLines.length}}<div class="basket-group">{{localize "POKEROLE_MARKET.Shop.Buying"}}</div>{{/if}}
+        {{#each buyLines}}
+        <div class="basket-line {{#if trade}}has-trade{{/if}}" data-key="{{key}}" data-kind="buy">
+          <img src="{{img}}" alt=""><span class="name">{{name}}</span>
+          {{#if fixedQty}}<span class="qty-fixed">1</span>{{else}}<input class="qty" type="number" min="0" value="{{qty}}">{{/if}}
+          {{#if trade}}<span class="line-total cost"><i class="fas fa-right-left"></i></span>
+          {{else if costLabel}}<span class="line-total cost" data-tooltip="{{costLabel}}">{{costLabel}}</span>
+          {{else if currency}}<span class="line-total minus">−{{total}} <img src="{{currency.icon}}" alt=""></span>
+          {{else}}<span class="line-total minus">−{{total}}</span>{{/if}}
+          <a data-action="removeLine"><i class="fas fa-xmark"></i></a>
+          {{#if trade}}
+          <div class="trade-pick">
+            <img src="{{trade.img}}" alt="">
+            {{#if trade.choices.length}}
+            <select class="give-select">
+              <option value="">{{localize "POKEROLE_MARKET.Shop.ChoosePokemon" name=trade.want}}</option>
+              {{#each trade.choices}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}
+            </select>
+            {{else}}
+            <span class="warn">{{localize "POKEROLE_MARKET.Shop.NoMatchingPokemon" name=trade.want}}</span>
+            {{/if}}
+          </div>
+          {{/if}}
+        </div>
+        {{/each}}
+        {{#if orderLines.length}}<div class="basket-group">{{localize "POKEROLE_MARKET.Orders.Ordering"}}</div>{{/if}}
+        {{#each orderLines}}
+        <div class="basket-line has-trade" data-key="{{key}}" data-kind="order">
+          <img src="{{img}}" alt=""><span class="name">{{name}}</span>
+          <input class="qty" type="number" min="0" value="{{qty}}">
+          <span class="line-total minus">−{{now}}{{#if currency}} <img src="{{currency.icon}}" alt="">{{/if}}</span>
+          <a data-action="removeLine"><i class="fas fa-xmark"></i></a>
+          <div class="trade-pick muted">{{localize "POKEROLE_MARKET.Orders.LineInfo" due=due rest=rest}}</div>
+        </div>
+        {{/each}}
+        {{#if sellLines.length}}<div class="basket-group">{{localize "POKEROLE_MARKET.Shop.Selling"}}</div>{{/if}}
+        {{#each sellLines}}
+        <div class="basket-line" data-key="{{key}}" data-kind="sell">
+          <img src="{{img}}" alt=""><span class="name">{{name}}</span>
+          <input class="qty" type="number" min="0" value="{{qty}}">
+          <span class="line-total plus">+{{total}}</span>
+          <a data-action="removeLine"><i class="fas fa-xmark"></i></a>
+        </div>
+        {{/each}}
+        {{#if empty}}<p class="empty">{{localize "POKEROLE_MARKET.Shop.BasketEmpty"}}</p>{{/if}}
+      </div>
+
+      {{#if itemCosts.length}}
+      <div class="item-costs">
+        <div class="basket-group">{{localize "POKEROLE_MARKET.Shop.PayWithItems"}}</div>
+        {{#each itemCosts}}
+        <div class="item-cost {{#if missing}}missing{{/if}}">
+          <img src="{{img}}" alt=""><span class="name">{{name}}</span>
+          <span class="need">{{need}} / {{have}}</span>
+        </div>
+        {{/each}}
+      </div>
+      {{/if}}
+
+      {{#if currencyCosts.length}}
+      <div class="item-costs">
+        <div class="basket-group">{{localize "POKEROLE_MARKET.Currency.Costs"}}</div>
+        {{#each currencyCosts}}
+        <div class="item-cost {{#if missing}}missing{{/if}}">
+          <img src="{{icon}}" alt=""><span class="name">{{name}}</span>
+          <span class="need">{{need}} / {{have}}</span>
+        </div>
+        {{/each}}
+      </div>
+      {{/if}}
+
+      {{#if premier}}
+      <div class="premier-bonus">
+        <img src="{{premier.img}}" alt=""><span class="name">{{premier.qty}}× {{premier.name}}</span>
+        <span class="free">{{localize "POKEROLE_MARKET.Shop.Premier.Free"}}</span>
+      </div>
+      {{/if}}
+      {{#if haggle}}<p class="deal {{#if (lt haggle 0)}}worse{{/if}}"><i class="fas fa-scale-balanced"></i> {{localize "POKEROLE_MARKET.Shop.Haggle.Active" n=haggle}}</p>{{/if}}
+      {{#if dealExpired}}<p class="deal expired"><i class="fas fa-scale-unbalanced"></i> {{localize "POKEROLE_MARKET.Shop.Haggle.Expired"}}</p>{{/if}}
+
+      {{#if credit}}
+      <div class="credit-box {{#if credit.overdue}}overdue{{/if}}">
+        <div class="credit-line">
+          <i class="fas fa-file-invoice-dollar"></i>
+          {{localize "POKEROLE_MARKET.Credit.Debt"}}: <strong>{{credit.debt}}</strong>
+          {{#if credit.limit}}<span class="muted">/ {{credit.limit}}</span>{{/if}}
+          {{#if credit.due}}<span class="muted">· {{localize "POKEROLE_MARKET.Credit.DueAt" at=credit.due}}</span>{{/if}}
+        </div>
+        {{#if credit.overdue}}<p class="warn">{{localize "POKEROLE_MARKET.Credit.OverdueShop"}}</p>{{/if}}
+        {{#if credit.debt}}
+        <div class="credit-line">
+          <label>{{localize "POKEROLE_MARKET.Credit.Repay"}} <input class="repay-input" type="number" min="0" max="{{credit.debt}}" value="{{credit.repay}}"></label>
+          <a data-action="repayAll" data-tooltip="{{localize "POKEROLE_MARKET.Credit.RepayAll"}}"><i class="fas fa-money-bill-transfer"></i></a>
+        </div>
+        {{/if}}
+        {{#if credit.limit}}{{#unless credit.overdue}}
+        <label class="credit-toggle">
+          <a data-action="toggleCredit" class="toggle {{#if credit.useCredit}}active{{/if}}"><i class="fas {{#if credit.useCredit}}fa-square-check{{else}}fa-square{{/if}}"></i></a>
+          {{localize "POKEROLE_MARKET.Credit.Use" left=credit.left}}
+        </label>
+        {{#if credit.newDebt}}<p class="muted">{{localize "POKEROLE_MARKET.Credit.WillOwe" n=credit.newDebt}}</p>{{/if}}
+        {{/unless}}{{/if}}
+      </div>
+      {{/if}}
+
+      <dl class="totals">
+        <dt>{{localize "POKEROLE_MARKET.Shop.Total"}}</dt>
+        <dd class="{{#if (gt net 0)}}plus{{else if (lt net 0)}}minus{{/if}}">{{#if (gt net 0)}}+{{/if}}{{net}}</dd>
+        <dt>{{localize "POKEROLE_MARKET.Shop.Afterwards"}}</dt>
+        <dd class="{{#if (lt balance 0)}}minus{{/if}}"><img src="{{moneyIcon}}" alt="">{{balance}}</dd>
+      </dl>
+      {{#each warnings}}<p class="warn">{{this}}</p>{{/each}}
+
+      <div class="basket-buttons">
+        <button type="button" data-action="clearBasket" {{#if empty}}disabled{{/if}} data-tooltip="{{localize "POKEROLE_MARKET.Shop.Clear"}}"><i class="fas fa-trash"></i></button>
+        {{#if showHaggle}}
+        <button type="button" class="haggle" data-action="haggle" {{#unless canHaggle}}disabled{{/unless}}>
+          {{#if hagglePending}}<i class="fas fa-spinner fa-spin"></i>{{else}}<i class="fas fa-scale-balanced"></i>{{/if}} {{localize "POKEROLE_MARKET.Shop.Haggle.Button"}}
+        </button>
+        {{/if}}
+        <button type="button" class="checkout" data-action="checkout" {{#unless canCheckout}}disabled{{/unless}}>
+          {{#if pending}}<i class="fas fa-spinner fa-spin"></i>{{else}}<i class="fas fa-handshake"></i>{{/if}} {{localize "POKEROLE_MARKET.Shop.Checkout"}}
+        </button>
+      </div>
+    </aside>
+  </div>
+  {{/if}}
+</div>

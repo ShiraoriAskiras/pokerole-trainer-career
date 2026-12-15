@@ -1,0 +1,73 @@
+<div class="mp-content">
+  <nav class="shop-tabs">
+    <a data-action="mpTab" data-tab="stalls" class="{{#if (eq tab "stalls")}}active{{/if}}"><i class="fas fa-shop"></i> {{localize "POKEROLE_MARKET.Stall.AllStalls"}}</a>
+    {{#unless isGM}}<a data-action="mpTab" data-tab="mine" class="{{#if (eq tab "mine")}}active{{/if}}"><i class="fas fa-user-tag"></i> {{localize "POKEROLE_MARKET.Stall.MyStall"}}</a>{{/unless}}
+    {{#if multipleActors}}<select class="mp-actor">{{#each actorOptions}}<option value="{{uuid}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}</select>{{/if}}
+  </nav>
+
+  <div class="mp-scroll">
+  {{#if (eq tab "stalls")}}
+    <ul class="stall-list">
+      {{#each stalls}}
+      <li class="stall-card {{#unless open}}is-closed{{/unless}}" data-stall-uuid="{{uuid}}">
+        <img class="s-img" src="{{img}}" alt="">
+        <div class="s-main">
+          <strong>{{name}}</strong> {{#if mine}}<span class="badge">{{localize "POKEROLE_MARKET.Stall.Yours"}}</span>{{/if}}
+          <span class="muted">{{owner}} · {{localize "POKEROLE_MARKET.Stall.ItemCount" n=count}}</span>
+          <span class="s-preview">{{#each preview}}<img src="{{img}}" alt="" data-tooltip="{{name}}">{{/each}}</span>
+        </div>
+        <button type="button" data-action="openStall"><i class="fas fa-store"></i> {{localize "POKEROLE_MARKET.Stall.Visit"}}</button>
+      </li>
+      {{else}}
+      <li class="empty">{{localize "POKEROLE_MARKET.Stall.NoStalls"}}</li>
+      {{/each}}
+    </ul>
+  {{else}}
+    {{#if stall}}
+    <section class="my-stall">
+      <div class="stall-head">
+        <input class="stall-name" type="text" value="{{stall.name}}">
+        <button type="button" class="open-btn {{#if stallSys.open}}is-open{{/if}}" data-action="toggleStall">
+          <i class="fas {{#if stallSys.open}}fa-door-open{{else}}fa-door-closed{{/if}}"></i>
+          {{#if stallSys.open}}{{localize "POKEROLE_MARKET.Merchant.Open"}}{{else}}{{localize "POKEROLE_MARKET.Merchant.Closed"}}{{/if}}
+        </button>
+      </div>
+      <input class="stall-greeting" type="text" value="{{stallSys.greeting}}" placeholder="{{localize "POKEROLE_MARKET.Merchant.GreetingPlaceholder"}}">
+      <h4><i class="fas fa-tags"></i> {{localize "POKEROLE_MARKET.Stall.OnSale"}}</h4>
+      {{#each stockGroups}}
+      <h5 class="pocket-heading">{{label}}</h5>
+      <ul class="mp-list">
+        {{#each rows}}
+        <li data-item-id="{{id}}">
+          <img src="{{img}}" alt=""><span class="name">{{qty}}× {{name}}</span>
+          <span class="price-in"><img src="{{@root.moneyIcon}}" alt=""><input class="stall-price" type="number" min="0" value="{{price}}"></span>
+          <a data-action="withdraw" data-tooltip="{{localize "POKEROLE_MARKET.Stall.Withdraw"}}"><i class="fas fa-rotate-left"></i></a>
+        </li>
+        {{/each}}
+      </ul>
+      {{else}}
+      <p class="empty">{{localize "POKEROLE_MARKET.Stall.Empty"}}</p>
+      {{/each}}
+
+      <h4><i class="fas fa-briefcase"></i> {{localize "POKEROLE_MARKET.Window.Inventory"}}</h4>
+      {{#each inventoryGroups}}
+      <h5 class="pocket-heading">{{label}}</h5>
+      <ul class="mp-list">
+        {{#each rows}}
+        <li data-item-id="{{id}}">
+          <img src="{{img}}" alt=""><span class="name">{{qty}}× {{name}}</span>
+          <button type="button" data-action="offerItem"><i class="fas fa-tag"></i> {{localize "POKEROLE_MARKET.Stall.Offer"}}</button>
+        </li>
+        {{/each}}
+      </ul>
+      {{/each}}
+    </section>
+    {{else}}
+    <div class="no-stall">
+      <p>{{localize "POKEROLE_MARKET.Stall.NoneYet"}}</p>
+      <button type="button" data-action="createStall"><i class="fas fa-shop"></i> {{localize "POKEROLE_MARKET.Stall.Create"}}</button>
+    </div>
+    {{/if}}
+  {{/if}}
+  </div>
+</div>

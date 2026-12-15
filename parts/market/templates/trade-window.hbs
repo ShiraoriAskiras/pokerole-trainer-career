@@ -1,0 +1,95 @@
+<div class="trade-content {{#if locked}}is-locked{{/if}}">
+
+  <div class="trade-offers">
+
+    <section class="trade-side mine {{#if me.ready}}is-ready{{/if}}">
+      <header class="side-header">
+        <img class="portrait" src="{{me.actorImg}}" alt="">
+        <div class="who">
+          <h3>{{me.actorName}}</h3>
+          <span class="sub">{{localize "POKEROLE_MARKET.Window.YourOffer"}}</span>
+        </div>
+        <span class="ready-badge" data-tooltip="{{localize "POKEROLE_MARKET.Window.ReadyBadge"}}"><i class="fas fa-check"></i></span>
+      </header>
+
+      <ol class="offer-items">
+        {{#each me.items}}
+        <li class="offer-item" data-item-id="{{id}}">
+          <img src="{{img}}" alt="">
+          <span class="name" data-tooltip="{{description}}">{{name}}</span>
+          <input class="qty" type="number" min="0" max="{{max}}" value="{{qty}}" {{#if ../locked}}disabled{{/if}}>
+          <span class="max">/ {{max}}</span>
+          <a class="remove" data-action="removeItem" data-tooltip="{{localize "POKEROLE_MARKET.Window.Remove"}}"><i class="fas fa-xmark"></i></a>
+        </li>
+        {{else}}
+        <li class="empty"><i class="fas fa-hand-holding"></i> {{localize "POKEROLE_MARKET.Window.DropHint"}}</li>
+        {{/each}}
+      </ol>
+
+      <div class="money-row">
+        <img src="{{moneyIcon}}" alt="₽">
+        <input name="money" type="number" min="0" max="{{myMoney}}" step="1" value="{{me.money}}" {{#if locked}}disabled{{/if}}>
+        <span class="max" data-tooltip="{{localize "POKEROLE_MARKET.Window.Available"}}">/ {{myMoney}}</span>
+      </div>
+    </section>
+
+    <div class="trade-arrows"><i class="fas fa-right-left"></i></div>
+
+    <section class="trade-side theirs {{#if other.ready}}is-ready{{/if}} {{#if partnerChanged}}just-changed{{/if}}">
+      <header class="side-header">
+        <img class="portrait" src="{{other.actorImg}}" alt="">
+        <div class="who">
+          <h3>{{other.actorName}}</h3>
+          <span class="sub">{{localize "POKEROLE_MARKET.Window.TheirOffer" name=other.userName}}</span>
+        </div>
+        <span class="ready-badge" data-tooltip="{{localize "POKEROLE_MARKET.Window.ReadyBadge"}}"><i class="fas fa-check"></i></span>
+      </header>
+
+      <ol class="offer-items">
+        {{#each other.items}}
+        <li class="offer-item">
+          <img src="{{img}}" alt="">
+          <span class="name" data-tooltip="{{description}}">{{name}}</span>
+          <span class="qty-ro">{{qty}}×</span>
+        </li>
+        {{else}}
+        <li class="empty">{{localize "POKEROLE_MARKET.Window.NothingYet"}}</li>
+        {{/each}}
+      </ol>
+
+      <div class="money-row">
+        <img src="{{moneyIcon}}" alt="₽">
+        <span class="money-ro">{{other.money}}</span>
+      </div>
+    </section>
+  </div>
+
+  <section class="inventory">
+    <header>
+      <h4><i class="fas fa-briefcase"></i> {{localize "POKEROLE_MARKET.Window.Inventory"}}</h4>
+      <input class="inventory-search" type="search" placeholder="{{localize "POKEROLE_MARKET.Window.Search"}}">
+    </header>
+    <ul class="inventory-grid">
+      {{#each inventory}}
+      <li class="inv-item" data-item-id="{{id}}" data-search="{{search}}" data-action="addItem" data-tooltip="{{name}}">
+        <img src="{{img}}" alt="">
+        <span class="inv-qty">{{left}}</span>
+        <span class="inv-name">{{name}}</span>
+      </li>
+      {{else}}
+      <li class="empty">{{localize "POKEROLE_MARKET.Window.InventoryEmpty"}}</li>
+      {{/each}}
+    </ul>
+    <p class="hint">{{localize "POKEROLE_MARKET.Window.ClickHint"}}</p>
+  </section>
+
+  <footer class="trade-footer">
+    <p class="status"><i class="fas fa-circle-info"></i> {{status}}</p>
+    <button type="button" class="cancel" data-action="cancelTrade">
+      <i class="fas fa-xmark"></i> {{localize "POKEROLE_MARKET.Window.Cancel"}}
+    </button>
+    <button type="button" class="ready {{#if me.ready}}active{{/if}}" data-action="toggleReady" {{#unless canReady}}disabled{{/unless}}>
+      <i class="fas fa-handshake"></i> {{readyLabel}}
+    </button>
+  </footer>
+</div>

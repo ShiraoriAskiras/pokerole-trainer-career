@@ -1,0 +1,96 @@
+.pokerole.actor.sheet .pbadge-tab {
+  --pbadge-case-bg: linear-gradient(160deg, #3a2f2a, #1f1916);
+  --pbadge-case-rim: #c9a24a;
+  --pbadge-socket: #120e0c;
+  --pbadge-socket-rim: #5b4a3a;
+  padding: 6px 4px;
+}
+.pokerole.actor.sheet .pbadge-toolbar {
+  display: flex; align-items: center; gap: 8px; margin-bottom: 6px; flex-wrap: wrap;
+}
+.pokerole.actor.sheet .pbadge-total { font-weight: 700; margin-right: auto; }
+.pokerole.actor.sheet .pbadge-total i { color: var(--pbadge-case-rim); }
+.pokerole.actor.sheet .pbadge-show { display: flex; gap: 4px; align-items: center; }
+.pokerole.actor.sheet .pbadge-show select { width: auto; min-width: 110px; height: 26px; }
+.pokerole.actor.sheet .pbadge-show button { width: auto; height: 26px; line-height: 1; padding: 0 8px; white-space: nowrap; }
+.pokerole.actor.sheet .pbadge-config-link { cursor: pointer; opacity: .7; }
+.pokerole.actor.sheet .pbadge-config-link:hover { opacity: 1; }
+.pokerole.actor.sheet .pbadge-empty { text-align: center; opacity: .7; font-style: italic; margin: 24px 0; }
+
+.pokerole.actor.sheet .pbadge-cases {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px;
+}
+.pokerole.actor.sheet .pbadge-case {
+  margin: 0; padding: 10px 10px 8px; border-radius: 14px;
+  background: var(--pbadge-case-bg); border: 3px solid var(--pbadge-case-rim);
+  box-shadow: inset 0 2px 6px rgba(0,0,0,.6), 0 2px 4px rgba(0,0,0,.3);
+  color: #f3ead8;
+}
+.pokerole.actor.sheet .pbadge-case.orphan { --pbadge-case-rim: #8a8a8a; }
+.pokerole.actor.sheet .pbadge-case.complete { box-shadow: inset 0 2px 6px rgba(0,0,0,.6), 0 0 10px rgba(201,162,74,.7); }
+.pokerole.actor.sheet .pbadge-case.pbadge-dragover { outline: 3px dashed #f3d27a; outline-offset: 2px; }
+.pokerole.actor.sheet .pbadge-case legend {
+  padding: 1px 10px; border-radius: 10px; background: var(--pbadge-case-rim); color: #2a1f15;
+  font-weight: 700; display: flex; align-items: center; gap: 6px;
+}
+.pokerole.actor.sheet .pbadge-count { font-weight: 400; font-size: .9em; }
+
+.pokerole.actor.sheet .pbadge-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px 6px; justify-items: center;
+}
+.pokerole.actor.sheet .pbadge-slot {
+  position: relative; width: 62px; display: flex; flex-direction: column; align-items: center; gap: 2px;
+}
+.pokerole.actor.sheet .pbadge-slot > a,
+.pokerole.actor.sheet .pbadge-slot.empty > span {
+  width: 52px; height: 52px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--pbadge-socket); border: 2px solid var(--pbadge-socket-rim);
+  box-shadow: inset 0 3px 6px rgba(0,0,0,.8);
+}
+.pokerole.actor.sheet .pbadge-slot.empty span,
+.pokerole.actor.sheet .pbadge-add span { color: #7d6a58; font-weight: 700; }
+.pokerole.actor.sheet .pbadge-add { cursor: pointer; color: #7d6a58; }
+.pokerole.actor.sheet .pbadge-add i { display: none; }
+.pokerole.actor.sheet .pbadge-add:hover { border-color: var(--pbadge-case-rim); }
+.pokerole.actor.sheet .pbadge-add:hover span { display: none; }
+.pokerole.actor.sheet .pbadge-add:hover i { display: inline; color: var(--pbadge-case-rim); }
+.pokerole.actor.sheet .pbadge-slot.pbadge-dragover > a { border-color: #f3d27a; }
+
+.pokerole.actor.sheet .pbadge-slot.filled > a {
+  cursor: pointer;
+  border-color: var(--pbadge-color, var(--pbadge-case-rim));
+  box-shadow: inset 0 3px 6px rgba(0,0,0,.6), 0 0 6px color-mix(in srgb, var(--pbadge-color, #c9a24a) 60%, transparent);
+}
+.pokerole.actor.sheet .pbadge-slot.filled img {
+  width: 40px; height: 40px; border: none; object-fit: contain;
+  filter: drop-shadow(0 2px 2px rgba(0,0,0,.6));
+  transition: transform .15s ease;
+}
+.pokerole.actor.sheet .pbadge-slot.filled > a:hover img { transform: scale(1.12) rotate(-6deg); }
+.pokerole.actor.sheet .pbadge-name {
+  font-size: 10px; line-height: 1.1; text-align: center; max-width: 62px;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.pokerole.actor.sheet .pbadge-controls {
+  position: absolute; top: -4px; right: -2px; display: none; gap: 2px;
+}
+.pokerole.actor.sheet .pbadge-slot.filled:hover .pbadge-controls { display: flex; }
+.pokerole.actor.sheet .pbadge-controls a {
+  width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  background: #f3ead8; color: #2a1f15; font-size: 9px; cursor: pointer;
+}
+.pokerole.actor.sheet .pbadge-hint { font-size: 10px; opacity: .65; margin: 6px 2px 0; }
+
+.pbadge-chat { display: flex; gap: 8px; align-items: center; }
+.pbadge-chat img { width: 44px; height: 44px; border: none; object-fit: contain; }
+
+.pokerole-badges-config .pbadge-config table { width: 100%; margin: 0; }
+.pokerole-badges-config .pbadge-config td { padding: 2px 4px; vertical-align: middle; }
+.pokerole-badges-config .pbadge-config td.center { text-align: center; }
+.pokerole-badges-config .pbadge-config td.order { white-space: nowrap; width: 56px; }
+.pokerole-badges-config .pbadge-config td code { font-size: .75em; opacity: .6; }
+.pokerole-badges-config .pbadge-config input[type=number] { width: 60px; }
+.pokerole-badges-config .pbadge-config button.icon { width: 24px; height: 24px; padding: 0; }
+.pokerole-badges-config .pbadge-config .hint { font-size: .85em; opacity: .75; }
+.pokerole-badges-config .form-footer { display: flex; gap: 6px; margin-top: 8px; }

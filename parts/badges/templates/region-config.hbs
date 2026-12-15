@@ -1,0 +1,36 @@
+<div class="pbadge-config">
+  <p class="hint">{{localize "PBADGE.Config.Hint"}}</p>
+  <table>
+    <thead>
+      <tr>
+        <th></th>
+        <th>{{localize "PBADGE.Config.Name"}}</th>
+        <th>{{localize "PBADGE.Config.Slots"}}</th>
+        <th data-tooltip="{{localize "PBADGE.Config.AlwaysShowHint"}}">{{localize "PBADGE.Config.AlwaysShow"}}</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#each regions}}
+      <tr>
+        <td class="order">
+          <button type="button" class="icon" data-action="up" data-index="{{index}}" {{#if first}}disabled{{/if}}><i class="fa-solid fa-chevron-up"></i></button>
+          <button type="button" class="icon" data-action="down" data-index="{{index}}" {{#if last}}disabled{{/if}}><i class="fa-solid fa-chevron-down"></i></button>
+        </td>
+        <td>
+          <input type="text" name="name.{{index}}" value="{{name}}" placeholder="{{placeholder}}">
+          <code>{{id}}</code>
+        </td>
+        <td><input type="number" name="slots.{{index}}" value="{{slots}}" min="1" max="30" step="1"></td>
+        <td class="center"><input type="checkbox" name="alwaysShow.{{index}}" {{checked alwaysShow}}></td>
+        <td><button type="button" class="icon" data-action="remove" data-index="{{index}}" data-tooltip="{{localize "PBADGE.Config.Remove"}}"><i class="fa-solid fa-trash"></i></button></td>
+      </tr>
+      {{/each}}
+    </tbody>
+  </table>
+  <footer class="form-footer">
+    <button type="button" data-action="add"><i class="fa-solid fa-plus"></i> {{localize "PBADGE.Config.Add"}}</button>
+    <button type="button" data-action="reset"><i class="fa-solid fa-rotate-left"></i> {{localize "PBADGE.Config.Reset"}}</button>
+    <button type="submit"><i class="fa-solid fa-floppy-disk"></i> {{localize "PBADGE.Save"}}</button>
+  </footer>
+</div>
