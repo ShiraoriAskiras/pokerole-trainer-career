@@ -1,8 +1,10 @@
 Pokérole – Trainer Career
-by Joberl · Foundry VTT V13–V14 · Pokérole system 0.6.8+ · English / German
+by Shiraori Askiras · Foundry VTT V13–V14 · Pokérole system 0.6.8+ · English / German
 Recommended: Pokérole – Collection (bought Pokémon go into the PC)
 
 Merchants and market, badges and prize money.
+
+Support my work: https://ko-fi.com/shiraori_askiras
 
 INSTALL
 Paste this manifest URL into Foundry (Add-on Modules → Install Module):
